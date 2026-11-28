@@ -1,0 +1,563 @@
+{
+ "app": "japan_hr_compliance",
+ "charts": [],
+ "content": "[{\"id\": \"jhhead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Japan HR Compliance</b></span>\", \"col\": 12}}, {\"id\": \"jhshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Personnel Order\", \"col\": 3}}, {\"id\": \"jhshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Concurrent Post\", \"col\": 3}}, {\"id\": \"jhshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Annual Leave Grant\", \"col\": 3}}, {\"id\": \"jhshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Five Day Status\", \"col\": 3}}, {\"id\": \"jhshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Worker Roster\", \"col\": 3}}, {\"id\": \"jhspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"jhcard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Personnel\", \"col\": 4}}, {\"id\": \"jhcard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Annual Leave\", \"col\": 4}}, {\"id\": \"jhcard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Social Insurance\", \"col\": 4}}, {\"id\": \"jhcard003\", \"type\": \"card\", \"data\": {\"card_name\": \"My Number\", \"col\": 4}}, {\"id\": \"jhcard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"jhcard005\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 4}}, {\"id\": \"jhcard006\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
+ "creation": "2026-11-29 12:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Japan HR Compliance",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Personnel",
+   "link_count": 8,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Personnel Order",
+   "link_count": 0,
+   "link_to": "JP Personnel Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Concurrent Post",
+   "link_count": 0,
+   "link_to": "JP Concurrent Post",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Employment Contract",
+   "link_count": 0,
+   "link_to": "JP Employment Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Labor Condition Notice",
+   "link_count": 0,
+   "link_to": "JP Labor Condition Notice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Employee Change Request",
+   "link_count": 0,
+   "link_to": "JP Employee Change Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Dependent Change",
+   "link_count": 0,
+   "link_to": "JP Dependent Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Employee Consent",
+   "link_count": 0,
+   "link_to": "JP Employee Consent",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Procedure Task",
+   "link_count": 0,
+   "link_to": "JP Procedure Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Annual Leave",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Annual Leave Grant",
+   "link_count": 0,
+   "link_to": "JP Annual Leave Grant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Annual Leave Consumption",
+   "link_count": 0,
+   "link_to": "JP Annual Leave Consumption",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Leave Bulk Entry",
+   "link_count": 0,
+   "link_to": "JP Leave Bulk Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Leave Designation",
+   "link_count": 0,
+   "link_to": "JP Leave Designation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Five Day Obligation",
+   "link_count": 0,
+   "link_to": "JP Five Day Obligation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Attendance Rate Calc",
+   "link_count": 0,
+   "link_to": "JP Attendance Rate Calc",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Social Insurance",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Employee Insurance Status",
+   "link_count": 0,
+   "link_to": "JP Employee Insurance Status",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Remuneration Determination",
+   "link_count": 0,
+   "link_to": "JP Remuneration Determination",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Standard Remuneration History",
+   "link_count": 0,
+   "link_to": "JP Standard Remuneration History",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Bonus Accumulation",
+   "link_count": 0,
+   "link_to": "JP Bonus Accumulation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "My Number",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP My Number",
+   "link_count": 0,
+   "link_to": "JP My Number",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP My Number Access Log",
+   "link_count": 0,
+   "link_to": "JP My Number Access Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP My Number Retention Rule",
+   "link_count": 0,
+   "link_to": "JP My Number Retention Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 7,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Worker Roster",
+   "link_count": 0,
+   "link_to": "JP Worker Roster",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Workplace Headcount",
+   "link_count": 0,
+   "link_to": "JP Workplace Headcount",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Annual Leave Register",
+   "link_count": 0,
+   "link_to": "JP Annual Leave Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Five Day Status",
+   "link_count": 0,
+   "link_to": "JP Five Day Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP SI Eligibility Review",
+   "link_count": 0,
+   "link_to": "JP SI Eligibility Review",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP SI Notice Reconciliation",
+   "link_count": 0,
+   "link_to": "JP SI Notice Reconciliation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP SI Premium Register",
+   "link_count": 0,
+   "link_to": "JP SI Premium Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 13,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Workplace",
+   "link_count": 0,
+   "link_to": "JP Workplace",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Job Category",
+   "link_count": 0,
+   "link_to": "JP Job Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Procedure Rule",
+   "link_count": 0,
+   "link_to": "JP Procedure Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Standard Worker Condition",
+   "link_count": 0,
+   "link_to": "JP Standard Worker Condition",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Leave Grant Table",
+   "link_count": 0,
+   "link_to": "JP Leave Grant Table",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP SI Eligibility Rule",
+   "link_count": 0,
+   "link_to": "JP SI Eligibility Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Standard Remuneration Table",
+   "link_count": 0,
+   "link_to": "JP Standard Remuneration Table",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Health Insurance Rate",
+   "link_count": 0,
+   "link_to": "JP Health Insurance Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Pension Rate",
+   "link_count": 0,
+   "link_to": "JP Pension Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Employment Insurance Rate",
+   "link_count": 0,
+   "link_to": "JP Employment Insurance Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Workers Comp Rate",
+   "link_count": 0,
+   "link_to": "JP Workers Comp Rate",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Bonus Cap",
+   "link_count": 0,
+   "link_to": "JP Bonus Cap",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Company Headcount",
+   "link_count": 0,
+   "link_to": "JP Company Headcount",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP HR Settings",
+   "link_count": 0,
+   "link_to": "JP HR Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Leave Settings",
+   "link_count": 0,
+   "link_to": "JP Leave Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP SI Settings",
+   "link_count": 0,
+   "link_to": "JP SI Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00",
+ "modified_by": "Administrator",
+ "module": "JP HR Core",
+ "name": "Japan HR Compliance",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 42.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "JP Personnel Order",
+   "link_to": "JP Personnel Order",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "JP Concurrent Post",
+   "link_to": "JP Concurrent Post",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "JP Annual Leave Grant",
+   "link_to": "JP Annual Leave Grant",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "label": "JP Five Day Status",
+   "link_to": "JP Five Day Status",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "label": "JP Worker Roster",
+   "link_to": "JP Worker Roster",
+   "type": "Report"
+  }
+ ],
+ "standard": 1,
+ "title": "Japan HR Compliance",
+ "type": "Workspace"
+}

@@ -33,6 +33,11 @@ def after_migrate():
 	ensure_track_changes()
 	si_setup.after_migrate()
 	ensure_p1_masters()
+	# Desktop icons are generated when an app is installed; sites that installed this app before it had an
+	# icon get it here (idempotent, and only on sites whose desktop page is the icon grid).
+	from frappe.utils.install import create_desktop_icons_for_app
+
+	create_desktop_icons_for_app()
 
 
 def ensure_p1_masters():

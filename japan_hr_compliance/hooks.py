@@ -14,6 +14,19 @@ app_license = "GPL-3.0-or-later"
 # リポジトリ名をアプリ名と同じ japan_compliance にしてあるので、両方とも一致する。
 required_apps = ["frappe/hrms", "lifegence/japan_compliance"]
 
+app_logo_url = "/assets/japan_hr_compliance/images/logo.svg"
+app_home = "/desk/japan-hr-compliance"
+
+add_to_apps_screen = [
+	{
+		"name": app_name,
+		"logo": app_logo_url,
+		"title": app_title,
+		"route": app_home,
+		"has_permission": "frappe.permissions.check_app_permission",
+	}
+]
+
 # --- 依存の向きに関する原則 -------------------------------------------------
 # japan_hr_compliance → japan_compliance の向きのみ可。逆向きの依存を追加しないこと。
 # 特定企業の固有アプリには依存しない。詳細は docs/ARCHITECTURE.md を参照。
