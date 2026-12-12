@@ -32,8 +32,7 @@ def execute(filters=None):
 		elif contract and contract.is_manager:
 			row.judgement = _("管理監督者")
 		else:
-			flex = contract and contract.working_time_system == "フレックスタイム制"
-			st = alerts.month_status(emp.name, agreement, as_of, flex=flex)
+			st = alerts.month_status(emp.name, agreement, as_of, contract=contract)
 			ot, hol = st.months[st.current]
 			p_ot, p_hol = st.projected or (ot, hol)
 			a = agreement.to_calc()

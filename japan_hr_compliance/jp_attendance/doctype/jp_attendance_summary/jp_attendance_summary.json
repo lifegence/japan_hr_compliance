@@ -1,0 +1,345 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:AS-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-12 23:00:00.000000",
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Attendance Summary",
+ "module": "JP Attendance",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "sort_field": "month",
+ "sort_order": "DESC",
+ "description": "勤怠の月次集計と締め。提出すると締め確定になり、その月の勤怠は変更できなくなる",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "column_break_1",
+  "month",
+  "from_date",
+  "to_date",
+  "working_time_system",
+  "amended_from",
+  "section_days",
+  "scheduled_days",
+  "worked_days",
+  "column_break_2",
+  "leave_days",
+  "absent_days",
+  "column_break_3",
+  "holiday_worked_days",
+  "missing_punch_days",
+  "missing_punch_confirmed",
+  "section_hours",
+  "total_hours",
+  "scheduled_hours",
+  "regular_hours",
+  "column_break_4",
+  "within_legal_hours",
+  "overtime_hours",
+  "over60_hours",
+  "column_break_5",
+  "night_hours",
+  "legal_holiday_hours",
+  "nonlegal_holiday_hours",
+  "section_detail",
+  "days",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Date",
+   "label": "対象月",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "月の 1 日"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "期間の開始",
+   "read_only": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "期間の終了",
+   "read_only": 1
+  },
+  {
+   "fieldname": "working_time_system",
+   "fieldtype": "Data",
+   "label": "労働時間制度",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Attendance Summary",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_days",
+   "fieldtype": "Section Break",
+   "label": "日数"
+  },
+  {
+   "fieldname": "scheduled_days",
+   "fieldtype": "Int",
+   "label": "所定労働日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "worked_days",
+   "fieldtype": "Int",
+   "label": "出勤日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leave_days",
+   "fieldtype": "Float",
+   "label": "休暇日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "absent_days",
+   "fieldtype": "Float",
+   "label": "欠勤日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_worked_days",
+   "fieldtype": "Int",
+   "label": "休日出勤日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "missing_punch_days",
+   "fieldtype": "Int",
+   "label": "未打刻の日数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "missing_punch_confirmed",
+   "fieldtype": "Check",
+   "label": "未打刻を確認した",
+   "description": "未打刻の日があっても締めるときに入れる（打刻の修正が済んでいる、または不要と確認した）"
+  },
+  {
+   "fieldname": "section_hours",
+   "fieldtype": "Section Break",
+   "label": "時間"
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Float",
+   "label": "総労働時間",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduled_hours",
+   "fieldtype": "Float",
+   "label": "所定労働時間",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "regular_hours",
+   "fieldtype": "Float",
+   "label": "所定内労働時間",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "within_legal_hours",
+   "fieldtype": "Float",
+   "label": "法定内残業",
+   "precision": "2",
+   "read_only": 1,
+   "description": "所定を超え、法定労働時間以内の時間"
+  },
+  {
+   "fieldname": "overtime_hours",
+   "fieldtype": "Float",
+   "label": "時間外労働（法定外）",
+   "precision": "2",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "over60_hours",
+   "fieldtype": "Float",
+   "label": "うち月 60 時間を超える時間外労働",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "night_hours",
+   "fieldtype": "Float",
+   "label": "深夜労働（22 時〜5 時）",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "legal_holiday_hours",
+   "fieldtype": "Float",
+   "label": "法定休日労働",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nonlegal_holiday_hours",
+   "fieldtype": "Float",
+   "label": "所定休日労働",
+   "precision": "2",
+   "read_only": 1,
+   "description": "法定休日以外の休日の労働。時間外労働の計算にも含まれる"
+  },
+  {
+   "fieldname": "section_detail",
+   "fieldtype": "Section Break",
+   "label": "日ごとの内訳"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Table",
+   "label": "日ごと",
+   "options": "JP Attendance Summary Day",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "集計の注記",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "print": 1,
+   "if_owner": 0
+  }
+ ]
+}

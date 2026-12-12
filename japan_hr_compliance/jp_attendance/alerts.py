@@ -22,6 +22,7 @@ WORKED = ("Present", "Half Day", "Work From Home")
 T_MISSING = "未打刻"
 T_INTERVAL = "勤務間インターバル"
 LEVEL_CHECK = "要確認"
+VARIABLE_SYSTEMS = ("1か月単位の変形労働時間制", "1年単位の変形労働時間制", "フレックスタイム制")
 RANK = {calc.LEVEL_NOTICE: 1, calc.LEVEL_PROJECTED: 2, calc.LEVEL_EXCEEDED: 3, LEVEL_CHECK: 1}
 
 
@@ -83,14 +84,23 @@ def month_range(year, month):
 	return start, add_days(add_months(start, 1), -1)
 
 
-def month_hours(employee, agreement, year, month, until=None, flex=False):
-	"""(時間外労働, 休日労働)。until を渡すとその日まで（当月の途中）。"""
+def month_hours(employee, agreement, year, month, until=None, contract=None):
+	"""(時間外労働, 休日労働)。until を渡すとその日まで（当月の途中）。
+
+	変形労働時間制・フレックスタイム制は、月次集計と同じ計算（summary.overtime_by_day）で時間外を求める。
+	"""
 	start, end = month_range(year, month)
 	end = min(end, getdate(until)) if until else end
 	if end < start:
 		return 0.0, 0.0
-	if flex:
-		return calc.flex_overtime(worked_hours(employee, start, end), year, month, agreement.legal_holiday_index)
+	if contract and contract.working_time_system in VARIABLE_SYSTEMS:
+		from japan_hr_compliance.jp_attendance import summary
+
+		month_end = month_range(year, month)[1]
+		ot = summary.overtime_by_day(contract, employee, start, month_end, agreement.legal_holiday_index,
+			agreement.week_start_index, flt(contract.daily_hours), [])
+		hol = sum(h for d, h in worked_hours(employee, start, end).items() if d.weekday() == agreement.legal_holiday_index)
+		return round(sum(v for d, v in ot.items() if d <= end), 2), round(hol, 2)
 	from_ = calc.week_start_of(start, agreement.week_start_index)
 	daily = calc.daily_overtime(worked_hours(employee, from_, end), agreement.legal_holiday_index, agreement.week_start_index)
 	ot = sum(v[0] for d, v in daily.items() if start <= d <= end)
@@ -107,7 +117,7 @@ def scheduled_days(employee, start, end):
 		return [getdate(start) + timedelta(days=i) for i in range((getdate(end) - getdate(start)).days + 1)]
 
 
-def month_status(employee, agreement, as_of, flex=False):
+def month_status(employee, agreement, as_of, contract=None):
 	"""as_of の前日までの実績で、当月の状況（実績・見込み・照合結果）を作る。"""
 	as_of = getdate(as_of)
 	upto = add_days(as_of, -1)
@@ -120,7 +130,7 @@ def month_status(employee, agreement, as_of, flex=False):
 		m = (m[0] + (m[1] == 12), m[1] % 12 + 1)
 	months = {}
 	for ym in set(year_months) | set(calc.months_back(*cur, 6)):
-		months[ym] = month_hours(employee, agreement, *ym, until=upto if ym == cur else None, flex=flex)
+		months[ym] = month_hours(employee, agreement, *ym, until=upto if ym == cur else None, contract=contract)
 	start, end = month_range(*cur)
 	elapsed = len([d for d in scheduled_days(employee, start, upto)])
 	total = len(scheduled_days(employee, start, end))
@@ -253,8 +263,7 @@ def check_employee(emp, as_of):
 	created = []
 	# 管理監督者は労働時間の上限の対象外。打刻とインターバルは健康管理のため確かめる
 	if not (contract and contract.is_manager):
-		flex = bool(contract and contract.working_time_system == "フレックスタイム制")
-		status = month_status(emp.name, agreement, as_of, flex=flex)
+		status = month_status(emp.name, agreement, as_of, contract=contract)
 		period = "{0}-{1:02d}".format(*status.current)
 		for f in status.findings:
 			doc = raise_alert(emp, agreement, f.type, f.level, period, limit_message(f, period), f.value, f.limit,

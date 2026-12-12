@@ -128,7 +128,29 @@ def _clean(field):
 	return {k: v for k, v in field.items() if v is not None}
 
 
-CUSTOM_FIELDS = {"Employee": [_clean(f) for f in EMPLOYEE_FIELDS], "Salary Slip": SALARY_SLIP_FIELDS}
+# 勤怠の月次集計から給与計算へ渡す時間（JP Attendance）。給与構造の計算式で使える
+SALARY_SLIP_FIELDS += [
+	dict(fieldname="jp_attendance_section", label="勤怠の月次集計", fieldtype="Section Break", insert_after="jp_display_name",
+		collapsible=1),
+	dict(fieldname="jp_attendance_summary", label="月次集計", fieldtype="Data", insert_after="jp_attendance_section", read_only=1),
+	dict(fieldname="jp_overtime_hours", label="時間外労働（法定外）", fieldtype="Float", insert_after="jp_attendance_summary", read_only=1),
+	dict(fieldname="jp_over60_hours", label="うち月60時間超", fieldtype="Float", insert_after="jp_overtime_hours", read_only=1),
+	dict(fieldname="jp_within_legal_hours", label="法定内残業", fieldtype="Float", insert_after="jp_over60_hours", read_only=1),
+	dict(fieldname="jp_attendance_cb", fieldtype="Column Break", insert_after="jp_within_legal_hours"),
+	dict(fieldname="jp_night_hours", label="深夜労働", fieldtype="Float", insert_after="jp_attendance_cb", read_only=1),
+	dict(fieldname="jp_legal_holiday_hours", label="法定休日労働", fieldtype="Float", insert_after="jp_night_hours", read_only=1),
+	dict(fieldname="jp_nonlegal_holiday_hours", label="所定休日労働", fieldtype="Float", insert_after="jp_legal_holiday_hours", read_only=1),
+	dict(fieldname="jp_absent_days", label="欠勤日数", fieldtype="Float", insert_after="jp_nonlegal_holiday_hours", read_only=1),
+]
+
+# シフトの休憩時間（所定労働時間の計算に使う）
+SHIFT_TYPE_FIELDS = [
+	dict(fieldname="jp_break_minutes", label="休憩時間（分）", fieldtype="Int", insert_after="end_time",
+		description="始業から終業までの時間からこの時間を引いたものを所定労働時間とする"),
+]
+
+CUSTOM_FIELDS = {"Employee": [_clean(f) for f in EMPLOYEE_FIELDS], "Salary Slip": SALARY_SLIP_FIELDS,
+	"Shift Type": SHIFT_TYPE_FIELDS}
 
 
 def setup():

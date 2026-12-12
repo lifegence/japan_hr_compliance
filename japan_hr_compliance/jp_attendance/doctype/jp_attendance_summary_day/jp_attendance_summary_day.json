@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "creation": "2026-12-12 23:00:00.000000",
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Attendance Summary Day",
+ "module": "JP Attendance",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "date",
+  "day_type",
+  "attendance",
+  "start_time",
+  "end_time",
+  "scheduled",
+  "worked",
+  "overtime",
+  "night",
+  "holiday",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "日付",
+   "in_list_view": 1,
+   "read_only": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "day_type",
+   "fieldtype": "Data",
+   "label": "区分",
+   "in_list_view": 1,
+   "read_only": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "attendance",
+   "fieldtype": "Data",
+   "label": "勤怠",
+   "in_list_view": 1,
+   "read_only": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Datetime",
+   "label": "始業",
+   "read_only": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Datetime",
+   "label": "終業",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduled",
+   "fieldtype": "Float",
+   "label": "所定",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "worked",
+   "fieldtype": "Float",
+   "label": "労働",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overtime",
+   "fieldtype": "Float",
+   "label": "時間外",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "night",
+   "fieldtype": "Float",
+   "label": "深夜",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "holiday",
+   "fieldtype": "Float",
+   "label": "休日",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "注記",
+   "in_list_view": 1,
+   "read_only": 1,
+   "columns": 2
+  }
+ ],
+ "permissions": []
+}
