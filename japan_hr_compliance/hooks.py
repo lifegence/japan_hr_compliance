@@ -129,3 +129,15 @@ scheduler_events.setdefault("daily", []).extend([
 
 # 勤怠の警告：36 協定・法定の上限、未打刻、勤務間インターバル（JP Attendance）
 scheduler_events.setdefault("daily", []).append("japan_hr_compliance.jp_attendance.alerts.run")
+
+# 勤怠の月次集計と締め（JP Attendance）：締めた月の勤怠・打刻は変更できない。給与明細へ時間を渡す
+doc_events.setdefault("Attendance", {}).update({
+	"validate": "japan_hr_compliance.jp_attendance.summary.deny_closed_attendance",
+	"before_cancel": "japan_hr_compliance.jp_attendance.summary.deny_closed_attendance",
+})
+doc_events.setdefault("Employee Checkin", {}).update({
+	"validate": "japan_hr_compliance.jp_attendance.summary.deny_closed_checkin",
+	"on_trash": "japan_hr_compliance.jp_attendance.summary.deny_closed_checkin",
+})
+doc_events["Salary Slip"]["before_validate"] = "japan_hr_compliance.jp_attendance.summary.set_salary_slip_hours"
+doc_events.setdefault("JP Employment Contract", {})["validate"] = "japan_hr_compliance.jp_attendance.summary.validate_contract"

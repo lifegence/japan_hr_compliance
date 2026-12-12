@@ -31,6 +31,8 @@
   "column_break_2",
   "wage_type",
   "working_time_system",
+  "working_period_start",
+  "working_period_months",
   "is_manager",
   "section_2",
   "fixed_term",
@@ -175,10 +177,25 @@
    "fieldname": "working_time_system",
    "fieldtype": "Select",
    "label": "労働時間制度",
-   "options": "通常\nフレックスタイム制\nその他",
+   "options": "通常\n1か月単位の変形労働時間制\n1年単位の変形労働時間制\nフレックスタイム制\nその他",
    "default": "通常",
    "reqd": 1,
-   "description": "変形労働時間制の扱いは別途決定（B-2）"
+   "description": "変形労働時間制・フレックスタイム制は、期間の起算日と月数を入れる（労働時間の集計に使う）"
+  },
+  {
+   "fieldname": "working_period_start",
+   "fieldtype": "Date",
+   "label": "変形期間・清算期間の起算日",
+   "depends_on": "eval:['1か月単位の変形労働時間制','1年単位の変形労働時間制','フレックスタイム制'].includes(doc.working_time_system)",
+   "mandatory_depends_on": "eval:['1年単位の変形労働時間制','フレックスタイム制'].includes(doc.working_time_system)",
+   "description": "1 か月単位は空欄なら毎月 1 日。期間はこの日から月数ごとに繰り返す"
+  },
+  {
+   "fieldname": "working_period_months",
+   "fieldtype": "Int",
+   "label": "変形期間・清算期間の月数",
+   "depends_on": "eval:['1年単位の変形労働時間制','フレックスタイム制'].includes(doc.working_time_system)",
+   "description": "1 年単位の変形労働時間制は 1〜12、フレックスタイム制は 1〜3"
   },
   {
    "fieldname": "is_manager",

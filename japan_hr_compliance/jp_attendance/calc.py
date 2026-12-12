@@ -207,3 +207,90 @@ def statutory_break(hours):
 	if hours > 6:
 		return 0.75
 	return 0.0
+
+
+# --- 労働時間の集計（変形労働時間制・フレックスタイム制・深夜） ------------------------------------------------
+NIGHT_START, NIGHT_END = 22, 5  # 22 時〜翌 5 時（労基法 第37条第4項）
+OVER_60 = 60.0  # 月 60 時間を超える時間外労働（割増率 50% 以上）
+FLEX_MONTHLY_AVERAGE = 50.0  # 清算期間が 1 か月を超えるとき、各月は週平均 50 時間
+
+
+def night_hours(start, end):
+	"""勤務の開始・終了（datetime）のうち、22 時〜翌 5 時に当たる時間。"""
+	if not start or not end or end <= start:
+		return 0.0
+	total = 0.0
+	day = start.date() - timedelta(days=1)
+	while day <= end.date():
+		from datetime import datetime, time
+
+		n_start = datetime.combine(day, time(NIGHT_START))
+		n_end = datetime.combine(day + timedelta(days=1), time(NIGHT_END))
+		overlap = (min(end, n_end) - max(start, n_start)).total_seconds()
+		if overlap > 0:
+			total += overlap / 3600
+		day += timedelta(days=1)
+	return total
+
+
+def variable_overtime(days, period_start, period_end, week_start=6):
+	"""変形労働時間制（1 か月単位・1 年単位）の時間外労働（昭和63年1月1日 基発第1号の 3 段階）。
+
+	days: {date: (労働時間, 所定労働時間, 法定休日か)}。変形期間の全日（期間外の日は無視する）。
+	1. 日：所定が 8 時間を超える日は所定を、それ以外の日は 8 時間を超えた時間
+	2. 週：所定が 40 時間を超える週は所定を、それ以外の週は 40 時間を超えた時間（1 の時間を除く）。
+	   変形期間に全部が入る週だけを数え、端の週は 3 で扱う
+	3. 期間：変形期間の法定労働時間の総枠（40 時間 × 暦日数 ÷ 7）を超えた時間（1・2 の時間を除く）
+	戻り値：({date: 日の時間外}, {週の最終日: 週の時間外}, 期間の時間外（期間の末日に計上）)
+	"""
+	start, end = period_start, period_end
+	inside = {d: v for d, v in days.items() if start <= d <= end}
+	day_ot = {}
+	for d, (worked, scheduled, legal_holiday) in inside.items():
+		if legal_holiday:
+			day_ot[d] = 0.0
+			continue
+		base = scheduled if scheduled > DAILY_LIMIT else DAILY_LIMIT
+		day_ot[d] = max(0.0, worked - base)
+	week_ot = {}
+	w = week_start_of(start, week_start)
+	if w < start:
+		w += timedelta(days=7)
+	while w + timedelta(days=6) <= end:
+		week = [w + timedelta(days=i) for i in range(7)]
+		worked = sum(inside.get(d, (0, 0, False))[0] - day_ot.get(d, 0) for d in week if not inside.get(d, (0, 0, False))[2])
+		scheduled = sum(inside.get(d, (0, 0, False))[1] for d in week if not inside.get(d, (0, 0, False))[2])
+		frame = scheduled if scheduled > WEEKLY_LIMIT else WEEKLY_LIMIT
+		week_ot[week[-1]] = max(0.0, worked - frame)
+		w += timedelta(days=7)
+	total = sum(v[0] for v in inside.values() if not v[2])
+	frame = WEEKLY_LIMIT * ((end - start).days + 1) / 7
+	period_ot = max(0.0, total - sum(day_ot.values()) - sum(week_ot.values()) - frame)
+	return day_ot, week_ot, period_ot
+
+
+def flex_period_overtime(monthly_hours, period_months):
+	"""清算期間が 1〜3 か月のフレックスタイム制の時間外労働（労基法 第32条の3）。
+
+	monthly_hours: [(年, 月, 法定休日を除く労働時間)]。清算期間の各月を古い順に。月の途中までなら当月まで。
+	period_months: 清算期間の月数。
+	各月：週平均 50 時間（50 × 暦日数 ÷ 7）を超えた時間。清算期間の最終月：期間の総枠（40 × 暦日数 ÷ 7）を超えた時間から
+	各月に数えた時間を引いた残りを加える。1 か月のときは月の総枠を超えた時間。
+	戻り値：{(年, 月): 時間外}
+	"""
+	out = {}
+	if period_months == 1:
+		for y, m, h in monthly_hours:
+			out[(y, m)] = max(0.0, h - WEEKLY_LIMIT * days_in_month(y, m) / 7)
+		return out
+	counted = 0.0
+	for y, m, h in monthly_hours:
+		v = max(0.0, h - FLEX_MONTHLY_AVERAGE * days_in_month(y, m) / 7)
+		out[(y, m)] = v
+		counted += v
+	if len(monthly_hours) == period_months:
+		y, m, _h = monthly_hours[-1]
+		total = sum(h for _y, _m, h in monthly_hours)
+		days = sum(days_in_month(yy, mm) for yy, mm, _h in monthly_hours)
+		out[(y, m)] += max(0.0, total - WEEKLY_LIMIT * days / 7 - counted)
+	return out
