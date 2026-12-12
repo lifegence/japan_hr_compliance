@@ -18,8 +18,8 @@ SALARY_COMPONENT_FIELDS = [
 		description="通勤手当は、従業員ごとの非課税限度額を超える部分だけを課税する"),
 	dict(fieldname="jp_tax_si_deduction", label="社会保険料等として控除", fieldtype="Check", insert_after="jp_tax_class",
 		description="控除のうち、所得税の計算で給与から差し引く社会保険料等（小規模企業共済等掛金など）。健康保険料・厚生年金保険料・雇用保険料は自動で差し引く"),
-	dict(fieldname="jp_withholding_kind", label="控除の種別（税）", fieldtype="Select", options=_opts(C.KINDS),
-		insert_after="jp_tax_si_deduction", description="源泉所得税・住民税の行は自動で計算して書き込む"),
+	dict(fieldname="jp_withholding_kind", label="控除の種別（税）", fieldtype="Select", options=_opts(C.ALL_KINDS),
+		insert_after="jp_tax_si_deduction", description="源泉所得税・住民税・年末調整の過不足額の行は自動で計算して書き込む"),
 ]
 
 EMPLOYEE_FIELDS = [
@@ -55,9 +55,11 @@ SALARY_SLIP_FIELDS = [
 	dict(fieldname="jp_tax_slip_section", label="所得税・住民税の計算", fieldtype="Section Break", insert_after="jp_payroll_manual",
 		collapsible=1),
 	dict(fieldname="jp_taxable_pay", label="課税支給額", fieldtype="Currency", insert_after="jp_tax_slip_section", read_only=1),
-	dict(fieldname="jp_tax_si_amount", label="社会保険料等", fieldtype="Currency", insert_after="jp_taxable_pay", read_only=1),
+	dict(fieldname="jp_tax_si_amount", label="社会保険料等", fieldtype="Currency", insert_after="jp_taxable_bonus", read_only=1),
 	dict(fieldname="jp_tax_base", label="社会保険料等控除後の金額", fieldtype="Currency", insert_after="jp_tax_si_amount",
 		read_only=1, description="通常の給与（賞与を除く）の社会保険料等控除後の金額"),
+	dict(fieldname="jp_taxable_bonus", label="課税支給額のうち賞与", fieldtype="Currency", insert_after="jp_taxable_pay",
+		read_only=1),
 	dict(fieldname="jp_bonus_tax_base", label="社会保険料等控除後の賞与", fieldtype="Currency", insert_after="jp_tax_base",
 		read_only=1),
 	dict(fieldname="jp_commute_nontaxable", label="非課税の通勤手当", fieldtype="Currency", insert_after="jp_bonus_tax_base", read_only=1),
@@ -73,14 +75,16 @@ SALARY_SLIP_FIELDS = [
 
 
 def ensure_components():
-	for kind, abbr in C.COMPONENTS:
+	for kind, abbr, component_type in C.COMPONENTS:
 		if frappe.db.exists("Salary Component", {"jp_withholding_kind": kind}):
 			continue
 		if frappe.db.exists("Salary Component", kind):
 			frappe.db.set_value("Salary Component", kind, "jp_withholding_kind", kind)
 			continue
-		frappe.get_doc({"doctype": "Salary Component", "salary_component": kind, "salary_component_abbr": abbr, "type": "Deduction",
-			"jp_withholding_kind": kind, "depends_on_payment_days": 0, "jp_si_pay_class": "対象外", "jp_ei_target": "対象外"}).insert(ignore_permissions=True)
+		# 税・精算の行は社会保険・雇用保険の対象外、所得税も非課税
+		frappe.get_doc({"doctype": "Salary Component", "salary_component": kind, "salary_component_abbr": abbr,
+			"type": component_type, "jp_withholding_kind": kind, "depends_on_payment_days": 0, "jp_si_pay_class": "対象外",
+			"jp_ei_target": "対象外", "jp_tax_class": C.NONTAXABLE}).insert(ignore_permissions=True)
 
 
 def after_migrate():

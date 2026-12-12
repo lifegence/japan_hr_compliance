@@ -175,6 +175,7 @@ def apply(slip):
 	except calc.TaxTableNotFound as e:
 		frappe.throw(_(str(e)))
 	slip.jp_taxable_pay = regular + bonus
+	slip.jp_taxable_bonus = bonus
 	slip.jp_tax_si_amount = regular_si + bonus_si
 	slip.jp_tax_base = base
 	slip.jp_commute_nontaxable = nontaxable

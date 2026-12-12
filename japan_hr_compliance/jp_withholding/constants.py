@@ -6,7 +6,12 @@ from japan_hr_compliance.jp_withholding import calc
 INCOME_TAX = "源泉所得税"
 RESIDENT_TAX = "住民税"
 KINDS = (INCOME_TAX, RESIDENT_TAX)
-COMPONENTS = ((INCOME_TAX, "JPWHT"), (RESIDENT_TAX, "JPRES"))
+YEAR_END_COLLECT = "年末調整による徴収"
+YEAR_END_REFUND = "年末調整による還付"
+ALL_KINDS = KINDS + (YEAR_END_COLLECT, YEAR_END_REFUND)
+# (種別, 略称, 種類)
+COMPONENTS = ((INCOME_TAX, "JPWHT", "Deduction"), (RESIDENT_TAX, "JPRES", "Deduction"),
+	(YEAR_END_COLLECT, "JPYEC", "Deduction"), (YEAR_END_REFUND, "JPYER", "Earning"))
 
 # 所得税の区分（Salary Component.jp_tax_class）
 TAXABLE = "課税"

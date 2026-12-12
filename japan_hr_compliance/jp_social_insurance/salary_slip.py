@@ -31,8 +31,11 @@ class JPSalarySlip(SalarySlip):
 		# 割増賃金（総支給額の前）と欠勤控除（JP Payroll）
 		from japan_hr_compliance.jp_payroll import premium
 
+		from japan_hr_compliance.jp_withholding import year_end
+
 		if component_type == "earnings":
 			premium.apply_earnings(self)
+			year_end.apply_refund(self)
 		elif component_type == "deductions":
 			premium.apply_deductions(self)
 
@@ -43,6 +46,9 @@ class JPSalarySlip(SalarySlip):
 		from japan_hr_compliance.jp_withholding import withholding
 
 		withholding.apply(self)
+		from japan_hr_compliance.jp_withholding import year_end
+
+		year_end.apply_collection(self)
 
 	def apply_regional_employer_contributions(self):
 		super().apply_regional_employer_contributions()
@@ -53,6 +59,9 @@ class JPSalarySlip(SalarySlip):
 		set_payment_base_days(self)
 		if self.docstatus == 1:
 			validate_deferred_collection(self)
+			from japan_hr_compliance.jp_withholding import year_end
+
+			year_end.validate_slip_submit(self)
 
 	def on_submit(self):
 		super().on_submit()
@@ -62,6 +71,9 @@ class JPSalarySlip(SalarySlip):
 		from japan_hr_compliance.jp_withholding.resident_tax import mark_collected
 
 		mark_collected(self)
+		from japan_hr_compliance.jp_withholding import year_end
+
+		year_end.on_slip_submit(self)
 
 	def on_cancel(self):
 		super().on_cancel()
@@ -71,6 +83,9 @@ class JPSalarySlip(SalarySlip):
 		from japan_hr_compliance.jp_withholding.resident_tax import mark_collected
 
 		mark_collected(self, cancel=True)
+		from japan_hr_compliance.jp_withholding import year_end
+
+		year_end.on_slip_submit(self, cancel=True)
 
 
 # ---------------------------------------------------------------------------
