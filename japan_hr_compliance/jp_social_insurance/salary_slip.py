@@ -26,6 +26,16 @@ WAGE_TYPE_TO_CALC = {"月給": calc.PAY_MONTHLY, "日給": calc.PAY_DAILY, "時�
 
 
 class JPSalarySlip(SalarySlip):
+	def calculate_component_amounts(self, component_type):
+		super().calculate_component_amounts(component_type)
+		# 割増賃金（総支給額の前）と欠勤控除（JP Payroll）
+		from japan_hr_compliance.jp_payroll import premium
+
+		if component_type == "earnings":
+			premium.apply_earnings(self)
+		elif component_type == "deductions":
+			premium.apply_deductions(self)
+
 	def apply_regional_deductions(self):
 		super().apply_regional_deductions()
 		apply_social_insurance(self)

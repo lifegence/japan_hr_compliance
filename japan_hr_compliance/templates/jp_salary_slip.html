@@ -1,0 +1,85 @@
+{#- 給与明細書（JP）：勤怠・支給・控除・差引支給額と、割増賃金の計算の内訳 -#}
+{%- set fmt = frappe.utils.fmt_money -%}
+{%- macro yen(v) -%}{{ "{:,.0f}".format(v or 0) }}{%- endmacro -%}
+{%- macro hours(v) -%}{{ "{:,.2f}".format(v or 0) }}{%- endmacro -%}
+<style>
+{{ jp_print_font_css() }}
+.jp-slip { font-family: 'LifegenceJP', 'Noto Sans CJK JP', 'IPAexGothic', sans-serif; font-size: 9.5pt; }
+.jp-slip table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.jp-slip th, .jp-slip td { border: 1px solid #000; padding: 3px 5px; }
+.jp-slip th { font-weight: normal; text-align: left; }
+.jp-slip td.num { text-align: right; }
+.jp-slip h2 { text-align: center; margin: 0 0 6px; }
+.jp-slip .caption { font-weight: bold; margin: 6px 0 2px; }
+</style>
+<div class="jp-slip">
+	<h2>給与明細書</h2>
+	<table>
+		<tr>
+			<th style="width: 18%">支給対象期間</th>
+			<td>{{ frappe.utils.formatdate(doc.start_date, "yyyy年MM月dd日") }}〜{{ frappe.utils.formatdate(doc.end_date, "yyyy年MM月dd日") }}</td>
+			<th style="width: 14%">支給日</th>
+			<td>{{ frappe.utils.formatdate(doc.posting_date, "yyyy年MM月dd日") }}</td>
+		</tr>
+		<tr>
+			<th>氏名</th><td>{{ doc.jp_display_name or doc.employee_name }}（{{ doc.employee }}）</td>
+			<th>会社</th><td>{{ doc.company }}</td>
+		</tr>
+	</table>
+
+	<div class="caption">勤怠</div>
+	<table>
+		<tr>
+			<th>出勤日数</th><th>欠勤日数</th><th>時間外労働</th><th>うち60時間超</th><th>法定内残業</th><th>深夜労働</th><th>法定休日労働</th><th>所定休日労働</th>
+		</tr>
+		<tr>
+			<td class="num">{{ doc.payment_days or "" }}</td>
+			<td class="num">{{ doc.jp_absent_days or 0 }}</td>
+			<td class="num">{{ hours(doc.jp_overtime_hours) }}</td>
+			<td class="num">{{ hours(doc.jp_over60_hours) }}</td>
+			<td class="num">{{ hours(doc.jp_within_legal_hours) }}</td>
+			<td class="num">{{ hours(doc.jp_night_hours) }}</td>
+			<td class="num">{{ hours(doc.jp_legal_holiday_hours) }}</td>
+			<td class="num">{{ hours(doc.jp_nonlegal_holiday_hours) }}</td>
+		</tr>
+	</table>
+
+	<table>
+		<tr>
+			<td style="width: 50%; vertical-align: top; padding: 0; border: none;">
+				<div class="caption">支給</div>
+				<table>
+					{%- for row in doc.earnings if not row.do_not_include_in_total %}
+					<tr><th>{{ row.salary_component }}</th><td class="num">{{ yen(row.amount) }}</td></tr>
+					{%- endfor %}
+					<tr><th><b>総支給額</b></th><td class="num"><b>{{ yen(doc.gross_pay) }}</b></td></tr>
+				</table>
+			</td>
+			<td style="width: 50%; vertical-align: top; padding: 0 0 0 8px; border: none;">
+				<div class="caption">控除</div>
+				<table>
+					{%- for row in doc.deductions if not row.do_not_include_in_total %}
+					<tr><th>{{ row.salary_component }}</th><td class="num">{{ yen(row.amount) }}</td></tr>
+					{%- endfor %}
+					<tr><th><b>控除合計</b></th><td class="num"><b>{{ yen(doc.total_deduction) }}</b></td></tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+	<table>
+		<tr><th style="width: 50%"><b>差引支給額</b></th><td class="num"><b>{{ yen(doc.rounded_total or doc.net_pay) }} 円</b></td></tr>
+	</table>
+
+	{%- if doc.jp_premium_detail %}
+	<div class="caption">割増賃金の計算</div>
+	<table>
+		<tr>
+			<th style="width: 25%">割増賃金の基礎（月額）</th><td class="num">{{ yen(doc.jp_premium_base_amount) }} 円</td>
+			<th style="width: 25%">1 か月平均所定労働時間</th><td class="num">{{ hours(doc.jp_monthly_hours) }} 時間</td>
+		</tr>
+		<tr><th>1 時間当たりの賃金</th><td class="num" colspan="3">{{ "{:,.2f}".format(doc.jp_hourly_base or 0) }} 円</td></tr>
+		<tr><td colspan="4" style="white-space: pre-wrap;">{{ doc.jp_premium_detail }}</td></tr>
+	</table>
+	{%- endif %}
+</div>

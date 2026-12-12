@@ -1,0 +1,192 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:company",
+ "naming_rule": "By fieldname",
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Payroll Settings",
+ "module": "JP Payroll",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "description": "給与計算の設定（会社ごと）",
+ "field_order": [
+  "company",
+  "section_hours",
+  "monthly_hours_basis",
+  "fixed_monthly_hours",
+  "hours_rounding",
+  "column_break_1",
+  "rate_overtime",
+  "rate_over60",
+  "rate_holiday",
+  "rate_night",
+  "rate_within_legal",
+  "pay_within_legal",
+  "section_absence",
+  "absence_deduction",
+  "section_transfer",
+  "bank_account",
+  "column_break_2",
+  "payslip_email_subject"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "section_hours",
+   "fieldtype": "Section Break",
+   "label": "割増賃金の計算"
+  },
+  {
+   "fieldname": "monthly_hours_basis",
+   "fieldtype": "Select",
+   "label": "1 か月平均所定労働時間",
+   "options": "雇用契約から計算\n固定値",
+   "default": "雇用契約から計算",
+   "reqd": 1,
+   "description": "雇用契約から計算：年間所定労働日数 × 1 日の所定労働時間 ÷ 12（年間の日数がなければ週所定労働時間 × 52 ÷ 12）"
+  },
+  {
+   "fieldname": "fixed_monthly_hours",
+   "fieldtype": "Float",
+   "label": "1 か月平均所定労働時間（固定値）",
+   "depends_on": "eval:doc.monthly_hours_basis=='固定値'",
+   "mandatory_depends_on": "eval:doc.monthly_hours_basis=='固定値'"
+  },
+  {
+   "fieldname": "hours_rounding",
+   "fieldtype": "Select",
+   "label": "月の時間の端数",
+   "options": "端数処理しない\n30分未満切捨て・30分以上切上げ",
+   "default": "端数処理しない",
+   "description": "1 か月の時間外・休日・深夜の合計の端数処理（昭和63年3月14日 基発第150号で認められる方法）"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rate_overtime",
+   "fieldtype": "Percent",
+   "label": "時間外労働の割増率",
+   "default": "25",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_over60",
+   "fieldtype": "Percent",
+   "label": "月 60 時間を超える時間外労働の割増率",
+   "default": "50",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_holiday",
+   "fieldtype": "Percent",
+   "label": "法定休日労働の割増率",
+   "default": "35",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_night",
+   "fieldtype": "Percent",
+   "label": "深夜労働の割増率",
+   "default": "25",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate_within_legal",
+   "fieldtype": "Percent",
+   "label": "法定内残業の割増率",
+   "default": "0",
+   "description": "0 なら通常の賃金（100%）で支払う"
+  },
+  {
+   "fieldname": "pay_within_legal",
+   "fieldtype": "Check",
+   "label": "法定内残業を支払う",
+   "default": "1",
+   "description": "月給の所定内に含める場合は外す"
+  },
+  {
+   "fieldname": "section_absence",
+   "fieldtype": "Section Break",
+   "label": "欠勤控除"
+  },
+  {
+   "fieldname": "absence_deduction",
+   "fieldtype": "Check",
+   "label": "欠勤控除を計算する",
+   "description": "月給の者の欠勤日数 × 割増賃金の基礎 ÷ 月所定労働日数。hrms の支払日数による日割りと重ねて使わない"
+  },
+  {
+   "fieldname": "section_transfer",
+   "fieldtype": "Section Break",
+   "label": "振込"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "振込元の口座",
+   "options": "Bank Account",
+   "description": "給与の振込データの依頼人の口座（japan_banking の口座の項目を使う）"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payslip_email_subject",
+   "fieldtype": "Data",
+   "label": "給与明細のメールの件名",
+   "default": "給与明細のお知らせ（{period}）"
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1
+  },
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "export": 1
+  }
+ ]
+}

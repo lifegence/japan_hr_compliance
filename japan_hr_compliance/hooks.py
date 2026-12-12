@@ -141,3 +141,6 @@ doc_events.setdefault("Employee Checkin", {}).update({
 })
 doc_events["Salary Slip"]["before_validate"] = "japan_hr_compliance.jp_attendance.summary.set_salary_slip_hours"
 doc_events.setdefault("JP Employment Contract", {})["validate"] = "japan_hr_compliance.jp_attendance.summary.validate_contract"
+
+# 給与計算（JP Payroll）：給与明細の交付と振込データ
+doctype_js = {"Payroll Entry": "public/js/payroll_entry.js"}
