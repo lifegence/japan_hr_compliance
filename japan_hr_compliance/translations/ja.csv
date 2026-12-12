@@ -56,3 +56,6 @@ JP Attendance Summary,勤怠の月次集計
 JP Attendance Summary Day,勤怠の月次集計（日ごと）
 JP Payroll Settings,給与計算の設定
 JP Salary Slip,給与明細書（JP）
+JP Resident Tax,住民税（特別徴収）
+JP Resident Tax Month,住民税の月ごとの徴収額
+JP Withholding,源泉所得税・住民税

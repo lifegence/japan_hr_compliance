@@ -1,0 +1,185 @@
+{
+ "actions": [],
+ "autoname": "format:JPRT-{fiscal_year}-{employee}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 00:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Resident Tax",
+ "module": "JP Withholding",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 0,
+ "is_submittable": 0,
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "show_title_field_in_link": 0,
+ "search_fields": "employee_name,fiscal_year",
+ "description": "住民税の特別徴収税額（従業員・年度ごと）",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "fiscal_year",
+  "column_break_1",
+  "municipality",
+  "municipality_code",
+  "designation_no",
+  "section_amount",
+  "annual_amount",
+  "first_month_amount",
+  "monthly_amount",
+  "column_break_2",
+  "notice_date",
+  "remarks",
+  "section_months",
+  "months"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Int",
+   "label": "年度",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "例：2026（2026 年 6 月〜2027 年 5 月の給与から徴収）"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "municipality",
+   "fieldtype": "Data",
+   "label": "市区町村"
+  },
+  {
+   "fieldname": "municipality_code",
+   "fieldtype": "Data",
+   "label": "市区町村コード"
+  },
+  {
+   "fieldname": "designation_no",
+   "fieldtype": "Data",
+   "label": "特別徴収義務者の指定番号"
+  },
+  {
+   "fieldname": "section_amount",
+   "fieldtype": "Section Break",
+   "label": "税額"
+  },
+  {
+   "fieldname": "annual_amount",
+   "fieldtype": "Currency",
+   "label": "年税額",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "first_month_amount",
+   "fieldtype": "Currency",
+   "label": "6 月分",
+   "description": "特別徴収税額の通知書の 6 月分"
+  },
+  {
+   "fieldname": "monthly_amount",
+   "fieldtype": "Currency",
+   "label": "7 月分以降（月額）",
+   "description": "7 月〜翌年 5 月の各月"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notice_date",
+   "fieldtype": "Date",
+   "label": "通知（変更通知）を受けた日"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "備考"
+  },
+  {
+   "fieldname": "section_months",
+   "fieldtype": "Section Break",
+   "label": "月ごとの徴収額"
+  },
+  {
+   "fieldname": "months",
+   "fieldtype": "Table",
+   "label": "月ごとの徴収額",
+   "options": "JP Resident Tax Month",
+   "description": "空なら 6 月分・7 月分以降から作る。税額の変更通知を受けたら、変更後の月の金額を直す"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

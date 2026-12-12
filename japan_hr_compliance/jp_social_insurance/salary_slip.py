@@ -39,6 +39,10 @@ class JPSalarySlip(SalarySlip):
 	def apply_regional_deductions(self):
 		super().apply_regional_deductions()
 		apply_social_insurance(self)
+		# 源泉所得税・住民税（社会保険料を差し引いた後で計算する。JP Withholding）
+		from japan_hr_compliance.jp_withholding import withholding
+
+		withholding.apply(self)
 
 	def apply_regional_employer_contributions(self):
 		super().apply_regional_employer_contributions()
@@ -55,12 +59,18 @@ class JPSalarySlip(SalarySlip):
 		from japan_hr_compliance.jp_social_insurance.bonus import update_accumulation
 
 		update_accumulation(self)
+		from japan_hr_compliance.jp_withholding.resident_tax import mark_collected
+
+		mark_collected(self)
 
 	def on_cancel(self):
 		super().on_cancel()
 		from japan_hr_compliance.jp_social_insurance.bonus import update_accumulation
 
 		update_accumulation(self, cancel=True)
+		from japan_hr_compliance.jp_withholding.resident_tax import mark_collected
+
+		mark_collected(self, cancel=True)
 
 
 # ---------------------------------------------------------------------------
