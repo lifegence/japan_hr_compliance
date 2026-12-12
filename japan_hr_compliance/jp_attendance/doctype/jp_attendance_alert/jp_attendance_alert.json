@@ -1,0 +1,217 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-12 22:00:00.000000",
+ "modified": "2026-12-12 22:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Attendance Alert",
+ "module": "JP Attendance",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "description": "勤怠の警告（36 協定の上限・未打刻・勤務間インターバル）",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "workplace",
+  "column_break_1",
+  "alert_type",
+  "level",
+  "period",
+  "target_date",
+  "section_detail",
+  "value",
+  "limit",
+  "column_break_2",
+  "agreement",
+  "notified_to",
+  "section_message",
+  "message",
+  "section_follow",
+  "status",
+  "follow_up"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Link",
+   "label": "事業場",
+   "options": "JP Workplace",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "alert_type",
+   "fieldtype": "Select",
+   "label": "種類",
+   "options": "時間外労働（月）\n時間外労働（年）\n特別条項の上限（月）\n月の限度時間を超える回数\n時間外＋休日労働（月100時間）\n時間外＋休日労働（2〜6か月平均80時間）\n未打刻\n勤務間インターバル",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "段階",
+   "options": "注意\n超過見込み\n超過\n要確認",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Data",
+   "label": "対象",
+   "in_list_view": 1,
+   "read_only": 1,
+   "description": "月（2027-05）または日付"
+  },
+  {
+   "fieldname": "target_date",
+   "fieldtype": "Date",
+   "label": "対象日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_detail",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Float",
+   "label": "実績・見込み（時間・回）",
+   "read_only": 1
+  },
+  {
+   "fieldname": "limit",
+   "fieldtype": "Float",
+   "label": "上限",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "agreement",
+   "fieldtype": "Link",
+   "label": "36 協定",
+   "options": "JP Overtime Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notified_to",
+   "fieldtype": "Small Text",
+   "label": "通知した人",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_message",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "内容",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_follow",
+   "fieldtype": "Section Break",
+   "label": "対応"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "未対応\n対応済",
+   "default": "未対応",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "follow_up",
+   "fieldtype": "Small Text",
+   "label": "対応の内容",
+   "description": "本人への声かけ・業務の調整・打刻の修正など"
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0
+  }
+ ]
+}
