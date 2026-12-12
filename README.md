@@ -2,8 +2,9 @@
 
 Japanese HR and labor compliance app for Frappe HR (hrms) v16. It currently covers the
 Japanese employee master (worker roster, employment contracts, My Number, labor condition
-notices, onboarding/offboarding procedure tasks), statutory annual paid leave, and social
-and employment insurance premiums. Payroll and withholding tax are planned. **Not legal
+notices, onboarding/offboarding procedure tasks), statutory annual paid leave, social
+and employment insurance premiums, working-time limits and monthly attendance closing, and
+monthly payroll (premium pay, payslips and bank transfer files). Withholding tax is planned. **Not legal
 advice; do not use in production until the calculations have been verified by qualified
 professionals (a licensed labor and social security attorney / tax accountant).**
 Licensed under GPL-3.0-or-later.
@@ -85,6 +86,20 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
 協定の起算日・1 か月単位の変形期間の起算日が月の途中の場合（暦の月で数えます）、深夜の時間からの休憩の控除、
 1 年単位の変形労働時間制の途中入社・途中退職者の清算。
 
+### JP Payroll（給与計算）
+
+- 割増賃金の自動計算：確定した勤怠の月次集計から、時間外手当（25%）・月 60 時間超の時間外手当（50%）・休日手当（35%）・
+  深夜手当（25%）・法定内残業手当の行を給与明細に書き込みます。割増率は会社ごとの設定（JP Payroll Settings）で変えられます（法定の下限未満は不可）
+  - 1 時間当たりの賃金：月給は「割増賃金の基礎に含める」給与項目の合計 ÷ 1 か月平均所定労働時間（雇用契約から計算、または固定値）。
+    日給・時給は給与構造の割当の基本額から
+  - 各行の 1 円未満は四捨五入。月の時間の 30 分単位の端数処理を選べます。管理監督者は深夜手当だけ
+- 欠勤控除（任意）：月給の者の欠勤日数 × 割増賃金の基礎 ÷ 月所定労働日数
+- 計算の内訳（1 時間当たりの賃金・時間・率・金額）を給与明細に残し、帳票「JP Salary Slip（給与明細書）」に表示
+- 給与明細の交付：給与計算（Payroll Entry）の「給与明細を交付」で、電子交付を承諾した人にメールで PDF を送り、それ以外の人を書面交付の対象として一覧にします
+- 給与・賞与の振込データ：「振込データを作る」で、口座振込に同意した人の差引支給額を登録口座（振込順位・定額）に分けた全銀フォーマットのデータを作ります。
+  [`japan_banking`](https://github.com/lifegence/japan_banking) が必要です
+- 専門家による確認の段取りと確認項目：[docs/PAYROLL_REVIEW.md](docs/PAYROLL_REVIEW.md)
+
 ### JP Social Insurance（社会保険・雇用保険）
 
 - 健康保険・介護保険・厚生年金・子ども・子育て支援金・雇用保険・労災保険の料率と
@@ -100,7 +115,6 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
 
 | モジュール | 内容 |
 | :--- | :--- |
-| JP Payroll | 月次給与計算（変形労働時間制を含む労働時間の集計と勤怠の締めを含む） |
 | JP Withholding | 源泉所得税・住民税の特別徴収・通勤手当の非課税 |
 
 モジュールの枠だけがあり、機能はまだありません。
