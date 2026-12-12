@@ -35,6 +35,9 @@ def after_migrate():
 	from japan_hr_compliance.jp_payroll import setup as payroll_setup
 
 	payroll_setup.after_migrate()
+	from japan_hr_compliance.jp_withholding import setup as withholding_setup
+
+	withholding_setup.after_migrate()
 	ensure_p1_masters()
 	# Desktop icons are generated when an app is installed; sites that installed this app before it had an
 	# icon get it here (idempotent, and only on sites whose desktop page is the icon grid).

@@ -4,7 +4,7 @@
  "autoname": "field:company",
  "naming_rule": "By fieldname",
  "creation": "2026-12-13 00:00:00.000000",
- "modified": "2026-12-13 00:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
  "modified_by": "Administrator",
  "owner": "Administrator",
  "doctype": "DocType",
@@ -28,6 +28,10 @@
   "pay_within_legal",
   "section_absence",
   "absence_deduction",
+  "section_withholding",
+  "withholding",
+  "column_break_3",
+  "withholding_method",
   "section_transfer",
   "bank_account",
   "column_break_2",
@@ -149,6 +153,31 @@
    "fieldtype": "Data",
    "label": "給与明細のメールの件名",
    "default": "給与明細のお知らせ（{period}）"
+  },
+  {
+   "fieldname": "section_withholding",
+   "fieldtype": "Section Break",
+   "label": "源泉所得税・住民税"
+  },
+  {
+   "fieldname": "withholding",
+   "fieldtype": "Check",
+   "label": "源泉所得税・住民税を計算する",
+   "default": "1",
+   "description": "給与明細に源泉所得税（所得税及び復興特別所得税）と住民税（特別徴収）の行を自動で書き込む"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "withholding_method",
+   "fieldtype": "Select",
+   "label": "月額表（甲欄）の計算方法",
+   "options": "税額表\n電算機計算の特例",
+   "default": "税額表",
+   "depends_on": "withholding",
+   "description": "電算機計算の特例は財務省告示の算式で計算する。税額表との差は年末調整で精算される"
   }
  ],
  "links": [],

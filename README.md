@@ -4,7 +4,7 @@ Japanese HR and labor compliance app for Frappe HR (hrms) v16. It currently cove
 Japanese employee master (worker roster, employment contracts, My Number, labor condition
 notices, onboarding/offboarding procedure tasks), statutory annual paid leave, social
 and employment insurance premiums, working-time limits and monthly attendance closing, and
-monthly payroll (premium pay, payslips and bank transfer files). Withholding tax is planned. **Not legal
+monthly payroll (premium pay, payslips and bank transfer files), and monthly withholding of income tax and resident tax. Year-end adjustment is planned. **Not legal
 advice; do not use in production until the calculations have been verified by qualified
 professionals (a licensed labor and social security attorney / tax accountant).**
 Licensed under GPL-3.0-or-later.
@@ -111,13 +111,29 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
 - 産前産後休業・育児休業等の保険料免除
 - 保険料台帳と、保険料総額の試算と納入告知額の差異のレポート
 
+### JP Withholding（源泉所得税・住民税）
+
+- 源泉所得税（所得税及び復興特別所得税）：給与明細の課税支給額から社会保険料等を差し引いた金額で、
+  国税庁「給与所得の源泉徴収税額表」の月額表（甲欄・乙欄）から計算して控除の行に書き込みます
+  - 令和8年分と令和9年分以降の税額表を持ち、支払日の年分で使い分けます（`jp_withholding/tax_tables/`）
+  - 甲欄は「電算機計算の特例」（財務省告示の算式）も選べます（給与計算の設定）
+  - 扶養親族等の数：従業員の「年分ごとの所得見積と税の区分」（源泉控除対象配偶者・控除対象扶養親族・
+    合計所得金額 100 万円以下の特定親族）に、障害者の扶養親族と本人の障害者・寡婦・ひとり親・勤労学生を加えて数えます。手入力もできます
+- 賞与：「賞与に対する源泉徴収税額の算出率の表」で、前月の社会保険料等控除後の給与から率を求めます。
+  前月の給与がない場合と、賞与が前月の給与の 10 倍を超える場合は、月額表で計算します（賞与 ÷ 6、計算期間が 6 か月超は ÷ 12）。
+  基本給と賞与が同じ明細にあるときは、それぞれ月額表・算出率の表で計算します
+- 通勤手当の非課税：給与項目の「所得税の区分」を「非課税（通勤手当）」にすると、従業員の通勤の方法・片道の距離・
+  運賃等・駐車場等の料金から 1 か月の非課税限度額を求め、超える部分だけを課税します（令和8年4月以後の距離の区分・駐車場等の加算に対応）
+- 住民税の特別徴収（JP Resident Tax）：市区町村から届いた特別徴収税額の通知の額を、年度（6 月〜翌年 5 月）・月ごとに持ち、
+  支払日の月の額を控除します。通知は CSV で取り込めます（一覧の「通知を取り込む」）。確定した明細の月は「徴収済み」になり、
+  退職時に「一括徴収」を選んだ人は、退職日を含む明細で 5 月までの残りを控除します
+- 計算の内訳（税額表の区分・扶養親族等の数・社会保険料等控除後の金額・率）を給与明細に残します
+
 ## 未実装（今後）
 
 | モジュール | 内容 |
 | :--- | :--- |
-| JP Withholding | 源泉所得税・住民税の特別徴収・通勤手当の非課税 |
-
-モジュールの枠だけがあり、機能はまだありません。
+| JP Withholding | 年末調整（各種申告書の入力・年税額の計算・過不足の精算）、源泉徴収票、法定調書・給与支払報告書の作成用データ、日額表・丙欄 |
 
 ## 料率・等級表はマスタとして登録してください
 
