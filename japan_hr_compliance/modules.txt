@@ -3,3 +3,4 @@ JP Social Insurance
 JP Leave
 JP Payroll
 JP Withholding
+JP Attendance

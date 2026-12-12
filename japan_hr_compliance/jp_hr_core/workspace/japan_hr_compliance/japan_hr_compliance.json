@@ -1,7 +1,7 @@
 {
  "app": "japan_hr_compliance",
  "charts": [],
- "content": "[{\"id\": \"jhhead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Japan HR Compliance</b></span>\", \"col\": 12}}, {\"id\": \"jhshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Personnel Order\", \"col\": 3}}, {\"id\": \"jhshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Concurrent Post\", \"col\": 3}}, {\"id\": \"jhshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Annual Leave Grant\", \"col\": 3}}, {\"id\": \"jhshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Five Day Status\", \"col\": 3}}, {\"id\": \"jhshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Worker Roster\", \"col\": 3}}, {\"id\": \"jhspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"jhcard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Personnel\", \"col\": 4}}, {\"id\": \"jhcard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Annual Leave\", \"col\": 4}}, {\"id\": \"jhcard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Social Insurance\", \"col\": 4}}, {\"id\": \"jhcard003\", \"type\": \"card\", \"data\": {\"card_name\": \"My Number\", \"col\": 4}}, {\"id\": \"jhcard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"jhcard005\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 4}}, {\"id\": \"jhcard006\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
+ "content": "[{\"id\": \"jhhead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Japan HR Compliance</b></span>\", \"col\": 12}}, {\"id\": \"jhshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Personnel Order\", \"col\": 3}}, {\"id\": \"jhshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Concurrent Post\", \"col\": 3}}, {\"id\": \"jhshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Annual Leave Grant\", \"col\": 3}}, {\"id\": \"jhshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Five Day Status\", \"col\": 3}}, {\"id\": \"jhshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"JP Worker Roster\", \"col\": 3}}, {\"id\": \"jhspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"jhcard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Personnel\", \"col\": 4}}, {\"id\": \"jhcard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Annual Leave\", \"col\": 4}}, {\"id\": \"jhcardwh01\", \"type\": \"card\", \"data\": {\"card_name\": \"Working Hours\", \"col\": 4}}, {\"id\": \"jhcard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Social Insurance\", \"col\": 4}}, {\"id\": \"jhcard003\", \"type\": \"card\", \"data\": {\"card_name\": \"My Number\", \"col\": 4}}, {\"id\": \"jhcard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"jhcard005\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 4}}, {\"id\": \"jhcard006\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
  "creation": "2026-11-29 12:00:00",
  "custom_blocks": [],
  "docstatus": 0,
@@ -168,6 +168,44 @@
    "link_count": 0,
    "link_to": "JP Attendance Rate Calc",
    "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Working Hours",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Overtime Agreement",
+   "link_count": 0,
+   "link_to": "JP Overtime Agreement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "JP Attendance Alert",
+   "link_count": 0,
+   "link_to": "JP Attendance Alert",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "JP Overtime Status",
+   "link_count": 0,
+   "link_to": "JP Overtime Status",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   },

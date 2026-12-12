@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:36-{valid_from}-{###}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-12 22:00:00.000000",
+ "modified": "2026-12-12 22:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Overtime Agreement",
+ "module": "JP Attendance",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "track_changes": 1,
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "description": "時間外労働・休日労働に関する協定（36 協定）",
+ "field_order": [
+  "company",
+  "workplace",
+  "column_break_1",
+  "valid_from",
+  "valid_to",
+  "amended_from",
+  "section_limits",
+  "variable_hours",
+  "monthly_limit",
+  "annual_limit",
+  "column_break_2",
+  "legal_holiday",
+  "week_start",
+  "section_special",
+  "special_clause",
+  "special_monthly_limit",
+  "column_break_3",
+  "special_annual_limit",
+  "special_months",
+  "section_alerts",
+  "warning_ratio",
+  "interval_hours",
+  "column_break_4",
+  "missing_punch_days",
+  "notify_employee",
+  "notify_manager",
+  "notify_hr",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Link",
+   "label": "事業場",
+   "options": "JP Workplace",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "空欄なら会社のすべての事業場に適用する"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "有効期間の開始日",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "協定の対象期間（1 年間）の起算日"
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "有効期間の終了日",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Overtime Agreement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "section_limits",
+   "fieldtype": "Section Break",
+   "label": "限度時間"
+  },
+  {
+   "fieldname": "variable_hours",
+   "fieldtype": "Check",
+   "label": "1 年単位の変形労働時間制の対象者の協定",
+   "description": "限度時間が月 42 時間・年 320 時間になる"
+  },
+  {
+   "fieldname": "monthly_limit",
+   "fieldtype": "Float",
+   "label": "時間外労働の上限（月）",
+   "reqd": 1,
+   "default": "45",
+   "description": "法定の限度時間は 45 時間（1 年単位の変形労働時間制は 42 時間）"
+  },
+  {
+   "fieldname": "annual_limit",
+   "fieldtype": "Float",
+   "label": "時間外労働の上限（年）",
+   "reqd": 1,
+   "default": "360",
+   "description": "法定の限度時間は 360 時間（1 年単位の変形労働時間制は 320 時間）"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "legal_holiday",
+   "fieldtype": "Select",
+   "label": "法定休日",
+   "options": "月曜\n火曜\n水曜\n木曜\n金曜\n土曜\n日曜",
+   "default": "日曜",
+   "reqd": 1,
+   "description": "この曜日の労働を休日労働として数える"
+  },
+  {
+   "fieldname": "week_start",
+   "fieldtype": "Select",
+   "label": "週の起算日",
+   "options": "月曜\n火曜\n水曜\n木曜\n金曜\n土曜\n日曜",
+   "default": "日曜",
+   "reqd": 1,
+   "description": "週 40 時間の判定に使う。就業規則に定めがなければ日曜"
+  },
+  {
+   "fieldname": "section_special",
+   "fieldtype": "Section Break",
+   "label": "特別条項"
+  },
+  {
+   "fieldname": "special_clause",
+   "fieldtype": "Check",
+   "label": "特別条項あり"
+  },
+  {
+   "fieldname": "special_monthly_limit",
+   "fieldtype": "Float",
+   "label": "時間外＋休日労働の上限（月）",
+   "depends_on": "special_clause",
+   "mandatory_depends_on": "special_clause",
+   "description": "100 時間未満"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "special_annual_limit",
+   "fieldtype": "Float",
+   "label": "時間外労働の上限（年）",
+   "depends_on": "special_clause",
+   "mandatory_depends_on": "special_clause",
+   "description": "720 時間以内"
+  },
+  {
+   "fieldname": "special_months",
+   "fieldtype": "Int",
+   "label": "月の限度時間を超えられる回数（年）",
+   "depends_on": "special_clause",
+   "mandatory_depends_on": "special_clause",
+   "description": "6 回以内"
+  },
+  {
+   "fieldname": "section_alerts",
+   "fieldtype": "Section Break",
+   "label": "警告"
+  },
+  {
+   "fieldname": "warning_ratio",
+   "fieldtype": "Percent",
+   "label": "注意を出す割合",
+   "default": "80",
+   "reqd": 1,
+   "description": "上限のこの割合に達したら「注意」を出す"
+  },
+  {
+   "fieldname": "interval_hours",
+   "fieldtype": "Float",
+   "label": "勤務間インターバル（時間）",
+   "default": "11",
+   "description": "前日の終業から翌日の始業までがこの時間に満たない日を知らせる。0 なら確かめない"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "missing_punch_days",
+   "fieldtype": "Int",
+   "label": "未打刻を確かめる日数",
+   "default": "3",
+   "description": "今日より前の何日分を確かめるか"
+  },
+  {
+   "fieldname": "notify_employee",
+   "fieldtype": "Check",
+   "label": "本人に通知する",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_manager",
+   "fieldtype": "Check",
+   "label": "上長に通知する",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_hr",
+   "fieldtype": "Check",
+   "label": "人事担当者（JP HR User）に通知する",
+   "default": "1"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "備考"
+  }
+ ],
+ "links": [],
+ "states": [],
+ "index_web_pages_for_search": 0,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ]
+}

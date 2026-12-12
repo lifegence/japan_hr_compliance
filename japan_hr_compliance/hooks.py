@@ -126,3 +126,6 @@ scheduler_events.setdefault("daily", []).extend([
     "japan_hr_compliance.jp_hr_core.doctype.jp_personnel_order.jp_personnel_order.apply_due_orders",
     "japan_hr_compliance.jp_hr_core.doctype.jp_concurrent_post.jp_concurrent_post.refresh_statuses",
 ])
+
+# 勤怠の警告：36 協定・法定の上限、未打刻、勤務間インターバル（JP Attendance）
+scheduler_events.setdefault("daily", []).append("japan_hr_compliance.jp_attendance.alerts.run")
