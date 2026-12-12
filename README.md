@@ -4,7 +4,7 @@ Japanese HR and labor compliance app for Frappe HR (hrms) v16. It currently cove
 Japanese employee master (worker roster, employment contracts, My Number, labor condition
 notices, onboarding/offboarding procedure tasks), statutory annual paid leave, social
 and employment insurance premiums, working-time limits and monthly attendance closing, and
-monthly payroll (premium pay, payslips and bank transfer files), and monthly withholding of income tax and resident tax. Year-end adjustment is planned. **Not legal
+monthly payroll (premium pay, payslips and bank transfer files), monthly withholding of income tax and resident tax, and the 2026 year-end tax adjustment with withholding statements. **Not legal
 advice; do not use in production until the calculations have been verified by qualified
 professionals (a licensed labor and social security attorney / tax accountant).**
 Licensed under GPL-3.0-or-later.
@@ -128,12 +128,23 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
   支払日の月の額を控除します。通知は CSV で取り込めます（一覧の「通知を取り込む」）。確定した明細の月は「徴収済み」になり、
   退職時に「一括徴収」を選んだ人は、退職日を含む明細で 5 月までの残りを控除します
 - 計算の内訳（税額表の区分・扶養親族等の数・社会保険料等控除後の金額・率）を給与明細に残します
+- 年末調整（JP Year End Adjustment、令和8年分）：
+  - 本年の確定した給与明細と、精算する給与明細（本年最後の給与・賞与の下書き）から、支払金額・徴収税額・社会保険料等を集計します（前職分は手入力）
+  - 配偶者・扶養親族等は従業員マスタの扶養親族と年分ごとの所得見積から読み込み、保険料控除・住宅借入金等特別控除の額は申告書から入力します
+  - 給与所得控除後の給与等の金額（国税庁の表）、所得金額調整控除、所得控除（社会保険料・生命保険料・地震保険料・配偶者（特別）・
+    特定親族特別・扶養・障害者等・基礎）、算出所得税額、年調年税額（102.1%・100 円未満切捨て）、過不足額を計算します。
+    令和8年分の基礎控除の引上げ・給与所得控除の最低保障額の引上げ・23 歳未満の扶養親族がいる場合の生命保険料控除に対応しています
+  - 確定すると、精算する給与明細に「年末調整による徴収」（控除）か「年末調整による還付」（支給・非課税）の行を書き込みます。
+    年末調整の後に明細の課税支給額や源泉所得税が変わったら、明細を確定できません
+  - 中途退職者などは「年末調整をしない」で、源泉徴収票のための集計だけをします
+- 源泉徴収票：帳票「JP Withholding Statement」に記載事項を表示します（確認用。提出・交付には所定の様式を使ってください）
+- 法定調書・給与支払報告書の作成用データ：レポート「JP Statutory Report Data」に年分ごとの記載事項と、税務署への提出の要否を一覧にします
 
 ## 未実装（今後）
 
 | モジュール | 内容 |
 | :--- | :--- |
-| JP Withholding | 年末調整（各種申告書の入力・年税額の計算・過不足の精算）、源泉徴収票、法定調書・給与支払報告書の作成用データ、日額表・丙欄 |
+| JP Withholding | 法定調書・給与支払報告書の電子提出用のファイル（e-Tax・eLTAX）、令和9年分以後の年末調整の表、日額表・丙欄、退職所得 |
 
 ## 料率・等級表はマスタとして登録してください
 

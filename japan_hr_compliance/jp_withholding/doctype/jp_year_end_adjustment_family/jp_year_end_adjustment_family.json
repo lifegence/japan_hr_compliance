@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Year End Adjustment Family",
+ "module": "JP Withholding",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "dependent_name",
+  "relation",
+  "birth_date",
+  "income",
+  "cohabiting",
+  "elderly_parent_cohabiting",
+  "disability",
+  "non_resident",
+  "column_break_1",
+  "deduction_kind",
+  "deduction_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "dependent_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "relation",
+   "fieldtype": "Select",
+   "label": "続柄",
+   "options": "\n配偶者\n子\n父\n母\n祖父\n祖母\n兄弟姉妹\n孫\nその他の親族",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "birth_date",
+   "fieldtype": "Date",
+   "label": "生年月日",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "income",
+   "fieldtype": "Currency",
+   "label": "合計所得金額（見積）",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "cohabiting",
+   "fieldtype": "Check",
+   "label": "同居"
+  },
+  {
+   "fieldname": "elderly_parent_cohabiting",
+   "fieldtype": "Check",
+   "label": "同居老親等",
+   "description": "本人又は配偶者の直系尊属（70 歳以上）で、いずれかと同居している"
+  },
+  {
+   "fieldname": "disability",
+   "fieldtype": "Select",
+   "label": "障害の区分",
+   "options": "\n一般障害者\n特別障害者\n同居特別障害者",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "non_resident",
+   "fieldtype": "Check",
+   "label": "国外居住",
+   "description": "親族関係書類・送金関係書類を確認したときだけ控除の対象にする"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deduction_kind",
+   "fieldtype": "Data",
+   "label": "控除の区分",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "deduction_amount",
+   "fieldtype": "Currency",
+   "label": "控除額",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "permissions": [],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "ASC"
+}

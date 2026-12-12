@@ -113,6 +113,7 @@ override_whitelisted_methods = {
 jinja = {"methods": [
 	"japan_hr_compliance.jp_hr_core.labor_notice.jp_labor_notice_items",
 	"japan_hr_compliance.utils.print_fonts.jp_print_font_css",  # 帳票の日本語フォント（japan_compliance 同梱）
+	"japan_hr_compliance.jp_withholding.year_end.jp_withholding_statement",
 ]}
 
 # 他のモジュールが登録できる拡張点（B-1 P1）

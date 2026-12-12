@@ -1,0 +1,519 @@
+{
+ "actions": [],
+ "autoname": "format:JPYEA-{year}-{employee}-{##}",
+ "naming_rule": "Expression",
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "name": "JP Year End Adjustment",
+ "module": "JP Withholding",
+ "engine": "InnoDB",
+ "custom": 0,
+ "istable": 0,
+ "is_submittable": 1,
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "search_fields": "employee_name,year",
+ "description": "年末調整（従業員・年分ごと）。確定すると、精算する給与明細に過不足額の行を書き込む",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "year",
+  "column_break_0",
+  "no_adjustment",
+  "is_officer",
+  "target_slip",
+  "status",
+  "section_pay",
+  "pay_salary",
+  "pay_bonus",
+  "pay_total",
+  "withheld_total",
+  "si_from_pay",
+  "slip_count",
+  "column_break_pay",
+  "prior_pay",
+  "prior_si",
+  "prior_tax",
+  "prior_company",
+  "target_taxable",
+  "target_tax",
+  "section_self",
+  "self_disability",
+  "self_widow",
+  "working_student",
+  "column_break_self",
+  "adjustment_eligible",
+  "family",
+  "section_insurance",
+  "si_declared",
+  "small_business",
+  "life_new_general",
+  "life_old_general",
+  "life_care",
+  "column_break_ins",
+  "life_new_pension",
+  "life_old_pension",
+  "earthquake",
+  "old_long_term",
+  "housing_loan_credit",
+  "section_result",
+  "salary_income",
+  "income_adjustment",
+  "salary_income_adjusted",
+  "si_total",
+  "life_deduction",
+  "earthquake_deduction",
+  "spouse_deduction",
+  "specified_relative_deduction",
+  "dependents_deduction",
+  "basic_deduction",
+  "column_break_result",
+  "total_deductions",
+  "taxable",
+  "computed_tax",
+  "housing_loan",
+  "annual_income_tax",
+  "annual_tax",
+  "difference",
+  "calculation_note",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "年分",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "no_adjustment",
+   "fieldtype": "Check",
+   "label": "年末調整をしない",
+   "description": "中途退職者・乙欄の人・給与の総額が 2,000 万円を超える人など。源泉徴収票のために給与と徴収税額だけを集計する"
+  },
+  {
+   "fieldname": "is_officer",
+   "fieldtype": "Check",
+   "label": "役員",
+   "description": "法定調書（源泉徴収票）を税務署に提出するかの判定に使う"
+  },
+  {
+   "fieldname": "target_slip",
+   "fieldtype": "Link",
+   "label": "精算する給与明細",
+   "options": "Salary Slip",
+   "depends_on": "eval:!doc.no_adjustment",
+   "description": "本年最後に支払う給与（賞与）の明細（下書き）。過不足額をこの明細で精算する"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "下書き\n精算待ち\n精算済み\n取消",
+   "default": "下書き",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_pay",
+   "fieldtype": "Section Break",
+   "label": "給与と徴収税額"
+  },
+  {
+   "fieldname": "pay_salary",
+   "fieldtype": "Currency",
+   "label": "給料・手当等①",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pay_bonus",
+   "fieldtype": "Currency",
+   "label": "賞与等④",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pay_total",
+   "fieldtype": "Currency",
+   "label": "支払金額（計⑦）",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "withheld_total",
+   "fieldtype": "Currency",
+   "label": "徴収税額（計⑧）",
+   "read_only": 1
+  },
+  {
+   "fieldname": "si_from_pay",
+   "fieldtype": "Currency",
+   "label": "給与等からの社会保険料等⑫",
+   "read_only": 1
+  },
+  {
+   "fieldname": "slip_count",
+   "fieldtype": "Int",
+   "label": "集計した給与明細の数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_pay",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prior_pay",
+   "fieldtype": "Currency",
+   "label": "前職分の支払金額",
+   "description": "本年中に就職した人の前の勤務先の源泉徴収票から"
+  },
+  {
+   "fieldname": "prior_si",
+   "fieldtype": "Currency",
+   "label": "前職分の社会保険料等"
+  },
+  {
+   "fieldname": "prior_tax",
+   "fieldtype": "Currency",
+   "label": "前職分の徴収税額"
+  },
+  {
+   "fieldname": "prior_company",
+   "fieldtype": "Data",
+   "label": "前職の支払者"
+  },
+  {
+   "fieldname": "target_taxable",
+   "fieldtype": "Currency",
+   "label": "精算する明細の課税支給額",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "target_tax",
+   "fieldtype": "Currency",
+   "label": "精算する明細の源泉所得税",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_self",
+   "fieldtype": "Section Break",
+   "label": "本人と扶養親族",
+   "depends_on": "eval:!doc.no_adjustment"
+  },
+  {
+   "fieldname": "self_disability",
+   "fieldtype": "Select",
+   "label": "本人の障害者の区分",
+   "options": "\n障害者\n特別障害者"
+  },
+  {
+   "fieldname": "self_widow",
+   "fieldtype": "Select",
+   "label": "寡婦・ひとり親",
+   "options": "\n寡婦\nひとり親"
+  },
+  {
+   "fieldname": "working_student",
+   "fieldtype": "Check",
+   "label": "勤労学生"
+  },
+  {
+   "fieldname": "column_break_self",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "adjustment_eligible",
+   "fieldtype": "Select",
+   "label": "所得金額調整控除",
+   "options": "自動で判定\n適用する\n適用しない",
+   "default": "自動で判定",
+   "description": "給与の総額が 850 万円を超え、本人が特別障害者か、23 歳未満の扶養親族・特別障害者の同一生計配偶者又は扶養親族がいる場合"
+  },
+  {
+   "fieldname": "family",
+   "fieldtype": "Table",
+   "label": "配偶者・扶養親族等",
+   "options": "JP Year End Adjustment Family",
+   "description": "空なら従業員の扶養親族と年分ごとの所得見積から作る"
+  },
+  {
+   "fieldname": "section_insurance",
+   "fieldtype": "Section Break",
+   "label": "保険料・住宅借入金等特別控除の申告",
+   "depends_on": "eval:!doc.no_adjustment"
+  },
+  {
+   "fieldname": "si_declared",
+   "fieldtype": "Currency",
+   "label": "申告による社会保険料⑬",
+   "description": "国民年金保険料・国民健康保険料など"
+  },
+  {
+   "fieldname": "small_business",
+   "fieldtype": "Currency",
+   "label": "申告による小規模企業共済等掛金⑭"
+  },
+  {
+   "fieldname": "life_new_general",
+   "fieldtype": "Currency",
+   "label": "一般の生命保険料（新）"
+  },
+  {
+   "fieldname": "life_old_general",
+   "fieldtype": "Currency",
+   "label": "一般の生命保険料（旧）"
+  },
+  {
+   "fieldname": "life_care",
+   "fieldtype": "Currency",
+   "label": "介護医療保険料"
+  },
+  {
+   "fieldname": "column_break_ins",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "life_new_pension",
+   "fieldtype": "Currency",
+   "label": "個人年金保険料（新）"
+  },
+  {
+   "fieldname": "life_old_pension",
+   "fieldtype": "Currency",
+   "label": "個人年金保険料（旧）"
+  },
+  {
+   "fieldname": "earthquake",
+   "fieldtype": "Currency",
+   "label": "地震保険料"
+  },
+  {
+   "fieldname": "old_long_term",
+   "fieldtype": "Currency",
+   "label": "旧長期損害保険料"
+  },
+  {
+   "fieldname": "housing_loan_credit",
+   "fieldtype": "Currency",
+   "label": "住宅借入金等特別控除額",
+   "description": "住宅借入金等特別控除申告書の控除額（控除可能額）"
+  },
+  {
+   "fieldname": "section_result",
+   "fieldtype": "Section Break",
+   "label": "年税額の計算",
+   "depends_on": "eval:!doc.no_adjustment"
+  },
+  {
+   "fieldname": "salary_income",
+   "fieldtype": "Currency",
+   "label": "給与所得控除後の給与等の金額⑨",
+   "read_only": 1
+  },
+  {
+   "fieldname": "income_adjustment",
+   "fieldtype": "Currency",
+   "label": "所得金額調整控除額⑩",
+   "read_only": 1
+  },
+  {
+   "fieldname": "salary_income_adjusted",
+   "fieldtype": "Currency",
+   "label": "給与所得控除後の給与等の金額（調整控除後）⑪",
+   "read_only": 1
+  },
+  {
+   "fieldname": "si_total",
+   "fieldtype": "Currency",
+   "label": "社会保険料等控除額（⑫＋⑬＋⑭）",
+   "read_only": 1
+  },
+  {
+   "fieldname": "life_deduction",
+   "fieldtype": "Currency",
+   "label": "生命保険料の控除額⑮",
+   "read_only": 1
+  },
+  {
+   "fieldname": "earthquake_deduction",
+   "fieldtype": "Currency",
+   "label": "地震保険料の控除額⑯",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spouse_deduction",
+   "fieldtype": "Currency",
+   "label": "配偶者（特別）控除額⑰",
+   "read_only": 1
+  },
+  {
+   "fieldname": "specified_relative_deduction",
+   "fieldtype": "Currency",
+   "label": "特定親族特別控除額⑱",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dependents_deduction",
+   "fieldtype": "Currency",
+   "label": "扶養控除額及び障害者等の控除額の合計額⑲",
+   "read_only": 1
+  },
+  {
+   "fieldname": "basic_deduction",
+   "fieldtype": "Currency",
+   "label": "基礎控除額⑳",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_deductions",
+   "fieldtype": "Currency",
+   "label": "所得控除額の合計額㉑",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taxable",
+   "fieldtype": "Currency",
+   "label": "差引課税給与所得金額㉒",
+   "read_only": 1
+  },
+  {
+   "fieldname": "computed_tax",
+   "fieldtype": "Currency",
+   "label": "算出所得税額㉓",
+   "read_only": 1
+  },
+  {
+   "fieldname": "housing_loan",
+   "fieldtype": "Currency",
+   "label": "住宅借入金等特別控除額㉔",
+   "read_only": 1
+  },
+  {
+   "fieldname": "annual_income_tax",
+   "fieldtype": "Currency",
+   "label": "年調所得税額㉕",
+   "read_only": 1
+  },
+  {
+   "fieldname": "annual_tax",
+   "fieldtype": "Currency",
+   "label": "年調年税額㉖",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "difference",
+   "fieldtype": "Currency",
+   "label": "差引超過額又は不足額㉗",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "正：不足額（精算する明細で徴収）、負：超過額（精算する明細で還付）"
+  },
+  {
+   "fieldname": "calculation_note",
+   "fieldtype": "Small Text",
+   "label": "計算の内訳",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "取消元",
+   "options": "JP Year End Adjustment",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  },
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "share": 1
+  }
+ ],
+ "links": [],
+ "states": [],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}
