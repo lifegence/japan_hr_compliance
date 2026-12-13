@@ -145,3 +145,6 @@ doc_events.setdefault("JP Employment Contract", {})["validate"] = "japan_hr_comp
 
 # 給与計算（JP Payroll）：給与明細の交付と振込データ
 doctype_js = {"Payroll Entry": "public/js/payroll_entry.js"}
+
+# --- 残業の事前申請（#6）。前日分の申請と実績の照合（人事の設定で有効にしたときだけ通知） ---
+scheduler_events.setdefault("daily", []).append("japan_hr_compliance.jp_attendance.overtime_request.daily")
