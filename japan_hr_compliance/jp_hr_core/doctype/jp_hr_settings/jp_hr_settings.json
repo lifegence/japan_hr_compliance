@@ -19,7 +19,9 @@
   "contract_end_notice_days",
   "residence_expiry_notice_days",
   "headcount_excluded_classes",
-  "disable_procedure_tasks"
+  "disable_procedure_tasks",
+  "certificate_section",
+  "certificate_issuer"
  ],
  "fields": [
   {
@@ -52,6 +54,17 @@
    "fieldtype": "Check",
    "label": "入退社・扶養異動の手続きタスクを自動で作成しない",
    "description": "既存データの一括登録時などに使う（EMP-80）"
+  },
+  {
+   "fieldname": "certificate_section",
+   "fieldtype": "Section Break",
+   "label": "証明書・通知書"
+  },
+  {
+   "fieldname": "certificate_issuer",
+   "fieldtype": "Data",
+   "label": "証明書・通知書の発行者",
+   "description": "肩書と氏名（例：代表取締役 山田太郎）。証明書・通知書の発行者の既定値"
   }
  ],
  "permissions": [

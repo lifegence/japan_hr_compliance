@@ -1,0 +1,428 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "JP HR Core",
+ "name": "JP HR Certificate",
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "description": "証明書・通知書：在籍証明書・退職証明書・雇用契約期間満了通知書・異動通知書・辞令を社員の情報から作り、確定（交付）すると PDF を保存する。",
+ "field_order": [
+  "naming_series",
+  "certificate_type",
+  "employee",
+  "employee_name",
+  "company",
+  "column_1",
+  "issue_date",
+  "issuer",
+  "requested_by_employee",
+  "requested_on",
+  "purpose",
+  "employment_section",
+  "date_of_joining",
+  "relieving_date",
+  "department_text",
+  "column_2",
+  "show_period",
+  "show_job",
+  "show_position",
+  "show_wage",
+  "show_reason",
+  "text_section",
+  "period_text",
+  "job_text",
+  "position_text",
+  "wage_text",
+  "reason_text",
+  "contract_section",
+  "contract",
+  "contract_end",
+  "column_3",
+  "non_renewal_reason",
+  "advance_notice_required",
+  "notice_warning",
+  "order_section",
+  "personnel_order",
+  "effective_date",
+  "order_type",
+  "column_4",
+  "order_text",
+  "change_text",
+  "delivery_section",
+  "method",
+  "electronic_request",
+  "consent_record",
+  "column_5",
+  "pdf",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "番号",
+   "options": "JP-HC-.YYYY.-",
+   "default": "JP-HC-.YYYY.-",
+   "reqd": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "certificate_type",
+   "fieldtype": "Select",
+   "label": "種類",
+   "options": "在籍証明書\n退職証明書\n雇用契約期間満了通知書\n異動通知書\n辞令",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "issue_date",
+   "fieldtype": "Date",
+   "label": "交付日",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "issuer",
+   "fieldtype": "Data",
+   "label": "発行者",
+   "description": "肩書と氏名（例：代表取締役 山田太郎）。空欄なら人事の設定の既定値"
+  },
+  {
+   "fieldname": "requested_by_employee",
+   "fieldtype": "Check",
+   "label": "本人の請求",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_on",
+   "fieldtype": "Datetime",
+   "label": "請求日時",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Small Text",
+   "label": "提出先・使用目的",
+   "depends_on": "eval:['在籍証明書','退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "employment_section",
+   "fieldtype": "Section Break",
+   "label": "在籍・退職",
+   "depends_on": "eval:['在籍証明書','退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "入社日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "relieving_date",
+   "fieldtype": "Date",
+   "label": "退職日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department_text",
+   "fieldtype": "Data",
+   "label": "所属",
+   "depends_on": "eval:['在籍証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "show_period",
+   "fieldtype": "Check",
+   "label": "使用期間を記載",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "show_job",
+   "fieldtype": "Check",
+   "label": "業務の種類を記載",
+   "depends_on": "eval:['退職証明書','在籍証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "show_position",
+   "fieldtype": "Check",
+   "label": "地位を記載",
+   "depends_on": "eval:['退職証明書','在籍証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "show_wage",
+   "fieldtype": "Check",
+   "label": "賃金を記載",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "show_reason",
+   "fieldtype": "Check",
+   "label": "退職の事由を記載",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)",
+   "description": "退職証明書は本人が請求した事項だけを記載する（労基法22条3項）"
+  },
+  {
+   "fieldname": "text_section",
+   "fieldtype": "Section Break",
+   "label": "記載する内容",
+   "depends_on": "eval:['在籍証明書','退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "period_text",
+   "fieldtype": "Small Text",
+   "label": "使用期間",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "job_text",
+   "fieldtype": "Small Text",
+   "label": "業務の種類"
+  },
+  {
+   "fieldname": "position_text",
+   "fieldtype": "Small Text",
+   "label": "その事業における地位"
+  },
+  {
+   "fieldname": "wage_text",
+   "fieldtype": "Small Text",
+   "label": "賃金",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "reason_text",
+   "fieldtype": "Small Text",
+   "label": "退職の事由（解雇の場合はその理由を含む）",
+   "depends_on": "eval:['退職証明書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "contract_section",
+   "fieldtype": "Section Break",
+   "label": "契約期間の満了",
+   "depends_on": "eval:['雇用契約期間満了通知書'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "雇用契約",
+   "options": "JP Employment Contract"
+  },
+  {
+   "fieldname": "contract_end",
+   "fieldtype": "Date",
+   "label": "契約期間の満了日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "non_renewal_reason",
+   "fieldtype": "Small Text",
+   "label": "更新しない理由",
+   "description": "本人が求めたときに記載する（雇止めの理由の明示）"
+  },
+  {
+   "fieldname": "advance_notice_required",
+   "fieldtype": "Check",
+   "label": "30 日前の予告が必要",
+   "read_only": 1
+  },
+  {
+   "fieldname": "notice_warning",
+   "fieldtype": "Small Text",
+   "label": "予告の警告",
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_section",
+   "fieldtype": "Section Break",
+   "label": "発令",
+   "depends_on": "eval:['異動通知書','辞令'].includes(doc.certificate_type)"
+  },
+  {
+   "fieldname": "personnel_order",
+   "fieldtype": "Link",
+   "label": "発令",
+   "options": "JP Personnel Order"
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "発令日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_type",
+   "fieldtype": "Data",
+   "label": "発令の種類",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "order_text",
+   "fieldtype": "Text",
+   "label": "辞令の文面"
+  },
+  {
+   "fieldname": "change_text",
+   "fieldtype": "Text",
+   "label": "異動の内容"
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "交付"
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "交付方法",
+   "options": "書面交付\n従業員ポータル\n電子メール等",
+   "default": "書面交付",
+   "reqd": 1
+  },
+  {
+   "fieldname": "electronic_request",
+   "fieldtype": "Check",
+   "label": "電子交付の希望あり",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consent_record",
+   "fieldtype": "Link",
+   "label": "希望の記録",
+   "options": "JP Employee Consent",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_5",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "pdf",
+   "fieldtype": "Attach",
+   "label": "交付した PDF",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "取消元",
+   "options": "JP HR Certificate",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "JP HR User",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1
+  }
+ ]
+}

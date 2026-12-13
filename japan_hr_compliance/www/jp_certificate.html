@@ -1,0 +1,51 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<h2>{{ _("証明書・通知書") }}</h2>
+<p>{{ employee_name }} さん。請求した証明書は、人事担当が内容を確かめてから交付します。</p>
+
+<h5 class="mt-4">交付された証明書・通知書</h5>
+<ul>
+{% for c in issued %}<li>{{ c.certificate_type }}（{{ frappe.utils.formatdate(c.issue_date, "yyyy年MM月dd日") }}）
+	{% if c.pdf and c.method != "書面交付" %}<a href="{{ c.pdf }}" target="_blank">PDF を開く</a>{% elif c.method == "書面交付" %}書面で交付{% endif %}</li>
+{% else %}<li>なし</li>{% endfor %}
+</ul>
+
+{% if pending %}
+<h5>請求中</h5>
+<ul>{% for p in pending %}<li>{{ p.certificate_type }}（{{ frappe.utils.format_datetime(p.requested_on) }} に請求）</li>{% endfor %}</ul>
+{% endif %}
+
+{% if can_request_enrollment %}
+<form class="jp-cert mb-4 p-3 border rounded" data-type="在籍証明書">
+	<h5>在籍証明書を請求する</h5>
+	<label class="d-block">提出先・使用目的 <textarea class="form-control" name="purpose" rows="2"></textarea></label>
+	<button type="submit" class="btn btn-primary btn-sm mt-2">請求する</button>
+</form>
+{% endif %}
+
+{% if can_request_retirement %}
+<form class="jp-cert mb-4 p-3 border rounded" data-type="退職証明書">
+	<h5>退職証明書を請求する</h5>
+	<p class="small text-muted">退職証明書には、あなたが選んだ事項だけを記載します（労働基準法22条）。退職後 2 年まで請求できます。</p>
+	{% for show, label in retirement_items %}
+	<label class="d-block"><input type="checkbox" name="items" value="{{ show }}"> {{ label }}</label>
+	{% endfor %}
+	<label class="d-block mt-2">提出先・使用目的 <textarea class="form-control" name="purpose" rows="2"></textarea></label>
+	<button type="submit" class="btn btn-primary btn-sm mt-2">請求する</button>
+</form>
+{% endif %}
+
+<p class="small"><a href="/jp_consent">電子交付の希望（同意・承諾の確認）</a>：希望すると、交付された証明書をこの画面で受け取れます。</p>
+<script>
+document.querySelectorAll("form.jp-cert").forEach((form) => form.addEventListener("submit", (e) => {
+	e.preventDefault();
+	const items = [...form.querySelectorAll("[name=items]:checked")].map((el) => el.value);
+	frappe.call({
+		method: "japan_hr_compliance.jp_hr_core.doctype.jp_hr_certificate.jp_hr_certificate.request_certificate",
+		args: { certificate_type: form.dataset.type, purpose: form.querySelector("[name=purpose]").value, items: JSON.stringify(items) },
+		callback: () => { frappe.msgprint("請求しました。人事担当が交付します。"); setTimeout(() => location.reload(), 1500); },
+	});
+}));
+</script>
+{% endblock %}
