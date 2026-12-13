@@ -148,3 +148,17 @@ doctype_js = {"Payroll Entry": "public/js/payroll_entry.js"}
 
 # --- 残業の事前申請（#6）。前日分の申請と実績の照合（人事の設定で有効にしたときだけ通知） ---
 scheduler_events.setdefault("daily", []).append("japan_hr_compliance.jp_attendance.overtime_request.daily")
+
+# --- 健康診断・ストレスチェック（#11）。結果は要配慮個人情報：担当者以外は本人の分だけ ---
+after_install.append("japan_hr_compliance.jp_health.setup.after_migrate")
+after_migrate.append("japan_hr_compliance.jp_health.setup.after_migrate")
+permission_query_conditions = {
+	**globals().get("permission_query_conditions", {}),
+	"JP Health Checkup": "japan_hr_compliance.jp_health.common.checkup_query",
+	"JP Stress Check": "japan_hr_compliance.jp_health.common.stress_query",
+}
+has_permission = {
+	**globals().get("has_permission", {}),
+	"JP Health Checkup": "japan_hr_compliance.jp_health.common.checkup_permission",
+	"JP Stress Check": "japan_hr_compliance.jp_health.common.stress_permission",
+}
