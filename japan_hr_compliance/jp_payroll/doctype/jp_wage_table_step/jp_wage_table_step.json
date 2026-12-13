@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "grade",
+  "step",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "grade",
+   "fieldtype": "Link",
+   "label": "等級",
+   "options": "Employee Grade",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "step",
+   "fieldtype": "Int",
+   "label": "号俸",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "金額（月額）",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "JPY"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Wage Table Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

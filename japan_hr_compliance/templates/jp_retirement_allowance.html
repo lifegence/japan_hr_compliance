@@ -1,0 +1,37 @@
+{%- macro fmt_date(d) -%}{{ frappe.format(d, {"fieldtype": "Date"}) if d else "" }}{%- endmacro -%}
+{%- macro yen(v) -%}{{ "{:,.0f}".format(v or 0) }}{%- endmacro -%}
+<style>
+	.jra { font-size: 10.5pt; line-height: 1.7; }
+	.jra h1 { font-size: 16pt; text-align: center; letter-spacing: 0.3em; margin: 0 0 18px; }
+	.jra table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+	.jra th, .jra td { border: 1px solid #000; padding: 4px 8px; vertical-align: top; }
+	.jra th { width: 32%; text-align: left; font-weight: normal; }
+	.jra .num { text-align: right; }
+	.jra .total td { font-weight: bold; }
+	.jra .right { text-align: right; }
+</style>
+<div class="jra">
+	<p class="right">{{ fmt_date(frappe.utils.getdate(doc.modified) if doc.docstatus else frappe.utils.today()) }}</p>
+	<p>{{ doc.employee_name }}　様</p>
+	<p class="right">{{ doc.company }}</p>
+	<h1>退職金計算書</h1>
+	<p>当社の退職金規程（{{ frappe.db.get_value("JP Retirement Allowance Rule", doc.rule, "title") }}）に基づき、あなたの退職金を次のとおり計算しましたので通知します。</p>
+	<table>
+		<tr><th>入社日</th><td>{{ fmt_date(doc.joining_date) }}</td></tr>
+		<tr><th>退職日</th><td>{{ fmt_date(doc.retirement_date) }}</td></tr>
+		<tr><th>退職の事由</th><td>{{ doc.reason }}</td></tr>
+		<tr><th>勤続年数</th><td>{{ doc.service_years }} 年 {{ doc.service_months }} か月</td></tr>
+		{%- if doc.points %}<tr><th>累計ポイント</th><td class="num">{{ doc.points }}</td></tr>{% endif %}
+		{%- if doc.service_rate %}
+		<tr><th>退職時の基本給</th><td class="num">{{ yen(doc.base_at_retirement) }} 円</td></tr>
+		<tr><th>支給率</th><td class="num">{{ doc.service_rate }} か月分</td></tr>
+		{%- endif %}
+		<tr><th>基準額</th><td class="num">{{ yen(doc.gross_amount) }} 円</td></tr>
+		<tr><th>事由の支給割合</th><td class="num">{{ doc.reason_percent }} %</td></tr>
+		<tr class="total"><th>退職金の額</th><td class="num">{{ yen(doc.amount) }} 円</td></tr>
+		{%- if doc.payment_date %}<tr><th>支払予定日</th><td>{{ fmt_date(doc.payment_date) }}</td></tr>{% endif %}
+	</table>
+	<p>計算の内訳</p>
+	<table><tr><td>{{ (doc.detail or "") | e | replace("\n", "<br>") }}</td></tr></table>
+	<p>退職所得に係る所得税・住民税は、支払の際に別途計算して差し引きます。{% if doc.note %}<br>{{ doc.note | e }}{% endif %}</p>
+</div>

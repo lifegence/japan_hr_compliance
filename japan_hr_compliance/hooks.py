@@ -162,3 +162,6 @@ has_permission = {
 	"JP Health Checkup": "japan_hr_compliance.jp_health.common.checkup_permission",
 	"JP Stress Check": "japan_hr_compliance.jp_health.common.stress_permission",
 }
+
+# --- 賃金テーブル・給与改定・退職金（#12）。割当に等級・号俸があれば基本給を賃金テーブルの金額にする ---
+doc_events.setdefault("Salary Structure Assignment", {})["validate"] = "japan_hr_compliance.jp_payroll.wage.validate_assignment"

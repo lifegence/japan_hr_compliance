@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reason",
+  "years",
+  "percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "退職の事由",
+   "options": "自己都合\n会社都合\n定年\n死亡",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "years",
+   "fieldtype": "Int",
+   "label": "勤続年数（以上）",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "percent",
+   "fieldtype": "Percent",
+   "label": "支給割合",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Retirement Reason Rate",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

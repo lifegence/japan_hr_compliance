@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "effective_date",
+  "title",
+  "cb1",
+  "wage_table",
+  "step_increase",
+  "cost_section",
+  "bonus_months",
+  "cb2",
+  "welfare_rate",
+  "employees_section",
+  "employees",
+  "totals_section",
+  "headcount",
+  "total_current",
+  "total_new",
+  "cb3",
+  "monthly_increase",
+  "average_rate",
+  "annual_cost",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "改定日",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "名称",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wage_table",
+   "fieldtype": "Link",
+   "label": "使う賃金テーブル",
+   "options": "JP Wage Table"
+  },
+  {
+   "fieldname": "step_increase",
+   "fieldtype": "Int",
+   "label": "昇給号数（定期昇給）",
+   "default": "0",
+   "description": "「対象者を集める」で、現在の号俸にこの数を足す"
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "人件費の試算の条件"
+  },
+  {
+   "fieldname": "bonus_months",
+   "fieldtype": "Float",
+   "label": "基本給に連動する賞与の月数（年間）",
+   "default": "0"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "welfare_rate",
+   "fieldtype": "Percent",
+   "label": "法定福利費（会社負担の社会保険料等）の率",
+   "default": "15",
+   "description": "社会保険・労働保険の会社負担の目安。会社の実績に合わせて直す"
+  },
+  {
+   "fieldname": "employees_section",
+   "fieldtype": "Section Break",
+   "label": "対象者"
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Table",
+   "label": "対象者",
+   "options": "JP Salary Revision Employee"
+  },
+  {
+   "fieldname": "totals_section",
+   "fieldtype": "Section Break",
+   "label": "試算"
+  },
+  {
+   "fieldname": "headcount",
+   "fieldtype": "Int",
+   "label": "人数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_current",
+   "fieldtype": "Currency",
+   "label": "現在の基本給の合計（月額）",
+   "options": "JPY",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_new",
+   "fieldtype": "Currency",
+   "label": "改定後の基本給の合計（月額）",
+   "options": "JPY",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "monthly_increase",
+   "fieldtype": "Currency",
+   "label": "昇給額の合計（月額）",
+   "options": "JPY",
+   "read_only": 1
+  },
+  {
+   "fieldname": "average_rate",
+   "fieldtype": "Percent",
+   "label": "平均昇給率",
+   "read_only": 1
+  },
+  {
+   "fieldname": "annual_cost",
+   "fieldtype": "Currency",
+   "label": "年間の人件費の増加（賞与・法定福利費を含む）",
+   "options": "JPY",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "JP Salary Revision",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Salary Revision",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "format:JPSR-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title"
+}
