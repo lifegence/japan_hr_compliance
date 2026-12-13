@@ -1,0 +1,394 @@
+{
+ "actions": [],
+ "autoname": "format:JPHC-{YYYY}-{#####}",
+ "creation": "2026-12-13 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "workplace",
+  "cb1",
+  "checkup_type",
+  "status",
+  "scheduled_date",
+  "checkup_date",
+  "institution",
+  "result_section",
+  "result_note",
+  "hearing_1000_done",
+  "hearing_1000_finding",
+  "hearing_4000_done",
+  "hearing_4000_finding",
+  "chest_xray_done",
+  "chest_xray_finding",
+  "sputum_done",
+  "sputum_finding",
+  "blood_pressure_done",
+  "blood_pressure_finding",
+  "anemia_done",
+  "anemia_finding",
+  "cb_items",
+  "liver_done",
+  "liver_finding",
+  "lipid_done",
+  "lipid_finding",
+  "blood_sugar_done",
+  "blood_sugar_finding",
+  "urine_sugar_done",
+  "urine_sugar_finding",
+  "urine_protein_done",
+  "urine_protein_finding",
+  "ecg_done",
+  "ecg_finding",
+  "judgment_section",
+  "judgment",
+  "any_finding",
+  "doctor_opinion",
+  "doctor_name",
+  "cb2",
+  "measures",
+  "notified_on",
+  "guidance_on",
+  "result_file",
+  "reminder_section",
+  "last_reminded_on",
+  "reminder_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Link",
+   "label": "事業場",
+   "options": "JP Workplace",
+   "in_standard_filter": 1,
+   "description": "空欄なら健診日の雇用契約の事業場"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "checkup_type",
+   "fieldtype": "Select",
+   "label": "健康診断の種類",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "options": "定期健康診断\n雇入時の健康診断\n特定業務従事者の健康診断\nその他",
+   "default": "定期健康診断"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "予定\n受診済み\n未受診",
+   "default": "予定",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "scheduled_date",
+   "fieldtype": "Date",
+   "label": "受診予定日"
+  },
+  {
+   "fieldname": "checkup_date",
+   "fieldtype": "Date",
+   "label": "健診年月日",
+   "depends_on": "eval:doc.status=='受診済み'",
+   "mandatory_depends_on": "eval:doc.status=='受診済み'"
+  },
+  {
+   "fieldname": "institution",
+   "fieldtype": "Data",
+   "label": "健診機関"
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "結果（要配慮個人情報）",
+   "depends_on": "eval:doc.status=='受診済み'"
+  },
+  {
+   "fieldname": "result_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>検査を実施した項目と、所見があった項目に印を付ける。健康診断個人票は 5 年間保存する（労働安全衛生規則 51 条）。</p>"
+  },
+  {
+   "fieldname": "hearing_1000_done",
+   "fieldtype": "Check",
+   "label": "聴力（1000Hz）：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "hearing_1000_finding",
+   "fieldtype": "Check",
+   "label": "聴力（1000Hz）：所見あり"
+  },
+  {
+   "fieldname": "hearing_4000_done",
+   "fieldtype": "Check",
+   "label": "聴力（4000Hz）：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "hearing_4000_finding",
+   "fieldtype": "Check",
+   "label": "聴力（4000Hz）：所見あり"
+  },
+  {
+   "fieldname": "chest_xray_done",
+   "fieldtype": "Check",
+   "label": "胸部エックス線検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "chest_xray_finding",
+   "fieldtype": "Check",
+   "label": "胸部エックス線検査：所見あり"
+  },
+  {
+   "fieldname": "sputum_done",
+   "fieldtype": "Check",
+   "label": "喀痰検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "sputum_finding",
+   "fieldtype": "Check",
+   "label": "喀痰検査：所見あり"
+  },
+  {
+   "fieldname": "blood_pressure_done",
+   "fieldtype": "Check",
+   "label": "血圧：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "blood_pressure_finding",
+   "fieldtype": "Check",
+   "label": "血圧：所見あり"
+  },
+  {
+   "fieldname": "anemia_done",
+   "fieldtype": "Check",
+   "label": "貧血検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "anemia_finding",
+   "fieldtype": "Check",
+   "label": "貧血検査：所見あり"
+  },
+  {
+   "fieldname": "cb_items",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "liver_done",
+   "fieldtype": "Check",
+   "label": "肝機能検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "liver_finding",
+   "fieldtype": "Check",
+   "label": "肝機能検査：所見あり"
+  },
+  {
+   "fieldname": "lipid_done",
+   "fieldtype": "Check",
+   "label": "血中脂質検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "lipid_finding",
+   "fieldtype": "Check",
+   "label": "血中脂質検査：所見あり"
+  },
+  {
+   "fieldname": "blood_sugar_done",
+   "fieldtype": "Check",
+   "label": "血糖検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "blood_sugar_finding",
+   "fieldtype": "Check",
+   "label": "血糖検査：所見あり"
+  },
+  {
+   "fieldname": "urine_sugar_done",
+   "fieldtype": "Check",
+   "label": "尿検査（糖）：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "urine_sugar_finding",
+   "fieldtype": "Check",
+   "label": "尿検査（糖）：所見あり"
+  },
+  {
+   "fieldname": "urine_protein_done",
+   "fieldtype": "Check",
+   "label": "尿検査（蛋白）：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "urine_protein_finding",
+   "fieldtype": "Check",
+   "label": "尿検査（蛋白）：所見あり"
+  },
+  {
+   "fieldname": "ecg_done",
+   "fieldtype": "Check",
+   "label": "心電図検査：実施",
+   "default": "1"
+  },
+  {
+   "fieldname": "ecg_finding",
+   "fieldtype": "Check",
+   "label": "心電図検査：所見あり"
+  },
+  {
+   "fieldname": "judgment_section",
+   "fieldtype": "Section Break",
+   "label": "判定と事後措置",
+   "depends_on": "eval:doc.status=='受診済み'"
+  },
+  {
+   "fieldname": "judgment",
+   "fieldtype": "Select",
+   "label": "総合判定",
+   "options": "\n異常なし\n要観察\n要再検査\n要精密検査\n要治療\n治療中"
+  },
+  {
+   "fieldname": "any_finding",
+   "fieldtype": "Check",
+   "label": "所見あり",
+   "read_only": 1,
+   "description": "項目の所見から自動で入る"
+  },
+  {
+   "fieldname": "doctor_opinion",
+   "fieldtype": "Select",
+   "label": "医師の意見（就業上の措置）",
+   "options": "\n通常勤務\n就業制限\n要休業",
+   "description": "異常の所見がある者は、医師の意見を聴く（労働安全衛生法 66 条の 4）"
+  },
+  {
+   "fieldname": "doctor_name",
+   "fieldtype": "Data",
+   "label": "意見を述べた医師"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "measures",
+   "fieldtype": "Small Text",
+   "label": "事後措置の内容"
+  },
+  {
+   "fieldname": "notified_on",
+   "fieldtype": "Date",
+   "label": "本人に結果を通知した日",
+   "description": "結果は遅滞なく本人に通知する（66 条の 6）"
+  },
+  {
+   "fieldname": "guidance_on",
+   "fieldtype": "Date",
+   "label": "保健指導の日"
+  },
+  {
+   "fieldname": "result_file",
+   "fieldtype": "Attach",
+   "label": "健康診断個人票（ファイル）"
+  },
+  {
+   "fieldname": "reminder_section",
+   "fieldtype": "Section Break",
+   "label": "案内",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "last_reminded_on",
+   "fieldtype": "Date",
+   "label": "最後に案内・督促した日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminder_count",
+   "fieldtype": "Int",
+   "label": "案内・督促の回数",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Health",
+ "name": "JP Health Checkup",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "JP Health Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

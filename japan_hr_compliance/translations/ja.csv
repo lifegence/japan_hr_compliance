@@ -68,3 +68,11 @@ JP Overtime Request Status,残業の申請と実績
 JP HR Certificate,証明書・通知書
 JP SI Filing,社会保険の届出データ
 JP SI Filing Row,届出データの対象者
+JP Health Checkup,健康診断の記録
+JP Stress Check,ストレスチェックの記録
+JP Health Checkup Targets,健康診断の対象者
+JP Health Checkup Report,定期健康診断結果報告書のデータ
+JP Stress Check Report,ストレスチェック結果等報告書のデータ
+JP Health Officer,健康管理担当
+JP Stress Check Implementer,ストレスチェックの実施者
+JP Health,健康診断・ストレスチェック

@@ -1,0 +1,239 @@
+{
+ "actions": [],
+ "autoname": "format:JPSC-{fiscal_year}-{#####}",
+ "creation": "2026-12-13 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "workplace",
+  "cb1",
+  "fiscal_year",
+  "status",
+  "taken_on",
+  "last_reminded_on",
+  "result_section",
+  "result_note",
+  "high_stress",
+  "interview_recommended",
+  "result_notified_on",
+  "consent_to_employer",
+  "cb2",
+  "result_file",
+  "interview_section",
+  "interview_requested_on",
+  "interview_on",
+  "cb3",
+  "doctor_opinion",
+  "measures"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Link",
+   "label": "事業場",
+   "options": "JP Workplace",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fiscal_year",
+   "fieldtype": "Int",
+   "label": "実施年度",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "案内済み\n受検済み\n受検しない",
+   "default": "案内済み",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "taken_on",
+   "fieldtype": "Date",
+   "label": "受検日",
+   "depends_on": "eval:doc.status=='受検済み'",
+   "mandatory_depends_on": "eval:doc.status=='受検済み'"
+  },
+  {
+   "fieldname": "last_reminded_on",
+   "fieldtype": "Date",
+   "label": "最後に案内・督促した日",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "結果（実施者だけが見られる）",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "result_note",
+   "fieldtype": "HTML",
+   "permlevel": 1,
+   "options": "<p class='text-muted small'>個人の結果は実施者（医師・保健師等）と実施事務従事者だけが扱い、本人の同意なく事業者に提供しない（労働安全衛生法 66 条の 10、104 条）。</p>"
+  },
+  {
+   "fieldname": "high_stress",
+   "fieldtype": "Check",
+   "label": "高ストレス者",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "interview_recommended",
+   "fieldtype": "Check",
+   "label": "面接指導が必要と判断",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "result_notified_on",
+   "fieldtype": "Date",
+   "label": "本人に結果を通知した日",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "consent_to_employer",
+   "fieldtype": "Check",
+   "label": "結果を事業者に提供することに本人が同意",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "result_file",
+   "fieldtype": "Attach",
+   "label": "結果（ファイル）",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "interview_section",
+   "fieldtype": "Section Break",
+   "label": "面接指導（申出は事業者に伝わる）"
+  },
+  {
+   "fieldname": "interview_requested_on",
+   "fieldtype": "Date",
+   "label": "本人が面接指導を申し出た日"
+  },
+  {
+   "fieldname": "interview_on",
+   "fieldtype": "Date",
+   "label": "医師による面接指導の日"
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "doctor_opinion",
+   "fieldtype": "Select",
+   "label": "医師の意見（就業上の措置）",
+   "options": "\n通常勤務\n就業制限\n要休業"
+  },
+  {
+   "fieldname": "measures",
+   "fieldtype": "Small Text",
+   "label": "就業上の措置"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Health",
+ "name": "JP Stress Check",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "JP Stress Check Implementer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "JP Health Officer",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "JP Stress Check Implementer",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 1,
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}
