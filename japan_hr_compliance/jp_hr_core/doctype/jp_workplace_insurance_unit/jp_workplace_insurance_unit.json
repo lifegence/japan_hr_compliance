@@ -25,7 +25,14 @@
   "labour_ins_no",
   "ei_business_class",
   "valid_from",
-  "valid_to"
+  "valid_to",
+  "si_office_section",
+  "office_name",
+  "owner_name",
+  "si_office_cb",
+  "office_postal_code",
+  "office_address",
+  "office_phone"
  ],
  "fields": [
   {
@@ -110,6 +117,43 @@
    "label": "適用終了日",
    "in_list_view": 1,
    "columns": 1
+  },
+  {
+   "fieldname": "si_office_section",
+   "fieldtype": "Section Break",
+   "label": "社会保険の届出データ（年金事務所）",
+   "depends_on": "eval:doc.scheme==\"健康保険・厚生年金\""
+  },
+  {
+   "fieldname": "office_name",
+   "fieldtype": "Data",
+   "label": "事業所名称（届出用）"
+  },
+  {
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "label": "事業主氏名（届出用）",
+   "description": "姓と名の間に空白（例：代表取締役は入れず「山田 太郎」）"
+  },
+  {
+   "fieldname": "si_office_cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "office_postal_code",
+   "fieldtype": "Data",
+   "label": "事業所の郵便番号"
+  },
+  {
+   "fieldname": "office_address",
+   "fieldtype": "Data",
+   "label": "事業所の所在地（都道府県から）"
+  },
+  {
+   "fieldname": "office_phone",
+   "fieldtype": "Data",
+   "label": "事業所の電話番号",
+   "description": "03-1234-5678 のようにハイフンで区切る"
   }
  ],
  "permissions": [],
