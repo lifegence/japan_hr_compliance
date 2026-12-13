@@ -1,0 +1,334 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-13 14:00:00.000000",
+ "modified": "2026-12-13 14:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "is_submittable": 1,
+ "module": "JP Attendance",
+ "name": "JP Overtime Request",
+ "track_changes": 1,
+ "title_field": "employee_name",
+ "sort_field": "work_date",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "description": "残業の事前申請：社員が日付・時刻・理由を申請し、上長が承認・差戻し・却下する。承認（確定）した時間と実績の差は「残業の申請と実績」で確かめる。",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "company",
+  "department",
+  "column_1",
+  "status",
+  "approver",
+  "approver_name",
+  "plan_section",
+  "work_date",
+  "day_type",
+  "planned_start",
+  "planned_end",
+  "break_minutes",
+  "planned_hours",
+  "column_2",
+  "reason",
+  "check_section",
+  "agreement",
+  "month_hours",
+  "monthly_limit",
+  "column_3",
+  "warning",
+  "decision_section",
+  "approver_comment",
+  "column_4",
+  "applied_on",
+  "decided_by",
+  "decided_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "番号",
+   "options": "JP-OT-.YYYY.-",
+   "default": "JP-OT-.YYYY.-",
+   "reqd": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "部署",
+   "options": "Department",
+   "fetch_from": "employee.department",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状態",
+   "options": "下書き\n申請中\n差戻し\n承認\n却下\n取消",
+   "default": "下書き",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "承認者",
+   "options": "User",
+   "description": "空欄なら従業員の上長（報告先）"
+  },
+  {
+   "fieldname": "approver_name",
+   "fieldtype": "Data",
+   "label": "承認者の氏名",
+   "fetch_from": "approver.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plan_section",
+   "fieldtype": "Section Break",
+   "label": "予定"
+  },
+  {
+   "fieldname": "work_date",
+   "fieldtype": "Date",
+   "label": "日付",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "day_type",
+   "fieldtype": "Data",
+   "label": "日の区分",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Time",
+   "label": "開始の予定",
+   "reqd": 1
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Time",
+   "label": "終了の予定",
+   "reqd": 1,
+   "description": "開始より前の時刻なら翌日の時刻とみなす"
+  },
+  {
+   "fieldname": "break_minutes",
+   "fieldtype": "Int",
+   "label": "休憩（分）",
+   "default": "0"
+  },
+  {
+   "fieldname": "planned_hours",
+   "fieldtype": "Float",
+   "label": "申請する時間",
+   "read_only": 1,
+   "precision": "2",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "理由・業務の内容",
+   "reqd": 1
+  },
+  {
+   "fieldname": "check_section",
+   "fieldtype": "Section Break",
+   "label": "確認"
+  },
+  {
+   "fieldname": "agreement",
+   "fieldtype": "Link",
+   "label": "36協定",
+   "options": "JP Overtime Agreement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "month_hours",
+   "fieldtype": "Float",
+   "label": "今月の時間外・休日労働（前日まで）",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "monthly_limit",
+   "fieldtype": "Float",
+   "label": "協定の月の限度時間",
+   "read_only": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_3",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "warning",
+   "fieldtype": "Small Text",
+   "label": "注意",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decision_section",
+   "fieldtype": "Section Break",
+   "label": "承認"
+  },
+  {
+   "fieldname": "approver_comment",
+   "fieldtype": "Small Text",
+   "label": "承認者のコメント",
+   "allow_on_submit": 1,
+   "description": "差戻し・却下のときは理由が必須"
+  },
+  {
+   "fieldname": "column_4",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "applied_on",
+   "fieldtype": "Datetime",
+   "label": "申請日時",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Link",
+   "label": "判断した人",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "判断日時",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "取消元",
+   "options": "JP Overtime Request",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "JP HR User",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Employee",
+   "permlevel": 0,
+   "read": 1,
+   "print": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "if_owner": 1
+  }
+ ]
+}

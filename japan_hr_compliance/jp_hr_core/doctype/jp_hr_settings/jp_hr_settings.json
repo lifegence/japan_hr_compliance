@@ -21,7 +21,10 @@
   "headcount_excluded_classes",
   "disable_procedure_tasks",
   "certificate_section",
-  "certificate_issuer"
+  "certificate_issuer",
+  "overtime_section",
+  "overtime_request_check",
+  "overtime_tolerance_minutes"
  ],
  "fields": [
   {
@@ -65,6 +68,23 @@
    "fieldtype": "Data",
    "label": "証明書・通知書の発行者",
    "description": "肩書と氏名（例：代表取締役 山田太郎）。証明書・通知書の発行者の既定値"
+  },
+  {
+   "fieldname": "overtime_section",
+   "fieldtype": "Section Break",
+   "label": "残業の事前申請"
+  },
+  {
+   "fieldname": "overtime_request_check",
+   "fieldtype": "Check",
+   "label": "申請と実績の差を毎日知らせる",
+   "description": "前日の所定外の労働を承認済みの申請と照合し、差のある人を本人と上長に通知する"
+  },
+  {
+   "fieldname": "overtime_tolerance_minutes",
+   "fieldtype": "Int",
+   "label": "照合の許容（分）",
+   "default": "15"
   }
  ],
  "permissions": [
