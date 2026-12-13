@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "company",
+  "valid_from",
+  "cb1",
+  "generate_section",
+  "gen_note",
+  "gen_grade",
+  "gen_start",
+  "cb2",
+  "gen_steps",
+  "gen_pitch",
+  "steps_section",
+  "steps"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "名称",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "適用開始日",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "generate_section",
+   "fieldtype": "Section Break",
+   "label": "号俸を一括で作る",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "gen_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>等級ごとに、1 号俸の金額・号俸の数・1 号俸あたりの昇給額を入れて「号俸を作る」を押す。作った後で個別に直せる。</p>"
+  },
+  {
+   "fieldname": "gen_grade",
+   "fieldtype": "Link",
+   "label": "等級",
+   "options": "Employee Grade"
+  },
+  {
+   "fieldname": "gen_start",
+   "fieldtype": "Currency",
+   "label": "1 号俸の金額",
+   "options": "JPY"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gen_steps",
+   "fieldtype": "Int",
+   "label": "号俸の数"
+  },
+  {
+   "fieldname": "gen_pitch",
+   "fieldtype": "Currency",
+   "label": "1 号俸あたりの昇給額（ピッチ）",
+   "options": "JPY"
+  },
+  {
+   "fieldname": "steps_section",
+   "fieldtype": "Section Break",
+   "label": "等級・号俸"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "等級・号俸",
+   "options": "JP Wage Table Step",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Wage Table",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:JPWT-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title"
+}

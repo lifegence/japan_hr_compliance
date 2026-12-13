@@ -49,6 +49,17 @@ def ensure_components():
 		frappe.get_doc(values).insert(ignore_permissions=True)
 
 
+# 賃金テーブル（等級・号俸）（#12）。標準の grade は従業員マスタから入る読み取り専用の欄で、
+# 日付ごとの履歴にならないため、割当に専用の等級を持つ（選択肢は HRMS 標準の Employee Grade）
+SSA_FIELDS = [
+	dict(fieldname="jp_grade", label="等級（賃金テーブル・退職金）", fieldtype="Link", options="Employee Grade", insert_after="grade"),
+	dict(fieldname="jp_wage_table", label="賃金テーブル", fieldtype="Link", options="JP Wage Table", insert_after="jp_grade",
+		description="等級と号俸を入れると、基本給（base）を賃金テーブルの金額にする"),
+	dict(fieldname="jp_wage_step", label="号俸", fieldtype="Int", insert_after="jp_wage_table", depends_on="jp_wage_table"),
+]
+
+
 def after_migrate():
-	create_custom_fields({"Salary Component": SALARY_COMPONENT_FIELDS, "Salary Slip": SALARY_SLIP_FIELDS}, update=True)
+	create_custom_fields({"Salary Component": SALARY_COMPONENT_FIELDS, "Salary Slip": SALARY_SLIP_FIELDS,
+		"Salary Structure Assignment": SSA_FIELDS}, update=True)
 	ensure_components()

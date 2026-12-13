@@ -12,7 +12,9 @@ from frappe.utils import flt, getdate, now_datetime
 
 from japan_hr_compliance.jp_hr_core import consent
 from japan_hr_compliance.jp_payroll import constants as C
-from japan_hr_compliance.jp_payroll.doctype.jp_payroll_settings.jp_payroll_settings import get_settings
+from japan_hr_compliance.jp_payroll.doctype.jp_payroll_settings.jp_payroll_settings import (
+	get_settings,
+)
 
 SLIP = "Salary Slip"
 
@@ -86,7 +88,9 @@ def build_transfer(company, slips, transfer_date, kind="給与振込"):
 	"""給与明細の差引支給額から全銀フォーマットのデータを作る。{content, count, total, cash} を返す。"""
 	try:
 		from japan_banking.jp_bank import zengin
-		from japan_banking.jp_bank.doctype.jp_bank_transfer.jp_bank_transfer import bank_details
+		from japan_banking.jp_bank.doctype.jp_bank_transfer.jp_bank_transfer import (
+			bank_details,
+		)
 	except ImportError:
 		frappe.throw(_("振込データの作成には japan_banking（全銀フォーマット）が必要です。"))
 	settings = get_settings(company)

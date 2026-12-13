@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "salary_structure",
+  "grade_current",
+  "step_current",
+  "base_current",
+  "cb1",
+  "grade_new",
+  "step_new",
+  "base_new",
+  "increase",
+  "increase_rate",
+  "assignment"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "従業員",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "氏名",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "salary_structure",
+   "fieldtype": "Link",
+   "label": "給与体系",
+   "options": "Salary Structure",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grade_current",
+   "fieldtype": "Link",
+   "label": "現在の等級",
+   "options": "Employee Grade",
+   "read_only": 1
+  },
+  {
+   "fieldname": "step_current",
+   "fieldtype": "Int",
+   "label": "現在の号俸",
+   "read_only": 1
+  },
+  {
+   "fieldname": "base_current",
+   "fieldtype": "Currency",
+   "label": "現在の基本給",
+   "options": "JPY",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grade_new",
+   "fieldtype": "Link",
+   "label": "改定後の等級",
+   "options": "Employee Grade",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "step_new",
+   "fieldtype": "Int",
+   "label": "改定後の号俸",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "base_new",
+   "fieldtype": "Currency",
+   "label": "改定後の基本給",
+   "options": "JPY",
+   "in_list_view": 1,
+   "description": "賃金テーブルに等級・号俸があれば自動で入る"
+  },
+  {
+   "fieldname": "increase",
+   "fieldtype": "Currency",
+   "label": "昇給額",
+   "options": "JPY",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "increase_rate",
+   "fieldtype": "Percent",
+   "label": "昇給率",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assignment",
+   "fieldtype": "Link",
+   "label": "作成した給与体系の割当",
+   "options": "Salary Structure Assignment",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Salary Revision Employee",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

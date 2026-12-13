@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 22:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "company",
+  "method",
+  "cb1",
+  "min_years",
+  "round_up_month",
+  "point_section",
+  "point_note",
+  "point_price",
+  "point_rates",
+  "service_section",
+  "service_note",
+  "service_rates",
+  "reason_section",
+  "reason_note",
+  "reason_rates"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "名称",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "method",
+   "fieldtype": "Select",
+   "label": "計算方法",
+   "options": "ポイント制\n勤続年数制",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_years",
+   "fieldtype": "Int",
+   "label": "支給する最低の勤続年数",
+   "default": "3"
+  },
+  {
+   "fieldname": "round_up_month",
+   "fieldtype": "Check",
+   "label": "1 か月未満の端数は 1 か月に切り上げる",
+   "default": "1"
+  },
+  {
+   "fieldname": "point_section",
+   "fieldtype": "Section Break",
+   "label": "ポイント制",
+   "depends_on": "eval:doc.method=='ポイント制'"
+  },
+  {
+   "fieldname": "point_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>在籍した期間ごとに、その期間の等級（給与体系の割当の等級）の 1 年あたりのポイントを月割りで積み上げる。退職金 ＝ 累計ポイント × ポイント単価 × 事由の支給割合。</p>"
+  },
+  {
+   "fieldname": "point_price",
+   "fieldtype": "Currency",
+   "label": "ポイント単価（円）",
+   "options": "JPY",
+   "mandatory_depends_on": "eval:doc.method=='ポイント制'"
+  },
+  {
+   "fieldname": "point_rates",
+   "fieldtype": "Table",
+   "label": "等級ごとのポイント",
+   "options": "JP Retirement Point Rate"
+  },
+  {
+   "fieldname": "service_section",
+   "fieldtype": "Section Break",
+   "label": "勤続年数制",
+   "depends_on": "eval:doc.method=='勤続年数制'"
+  },
+  {
+   "fieldname": "service_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>退職金 ＝ 退職時の基本給 × 勤続年数に応じた支給率 × 事由の支給割合。支給率は満年数で引く（端数の月は按分しない）。</p>"
+  },
+  {
+   "fieldname": "service_rates",
+   "fieldtype": "Table",
+   "label": "勤続年数ごとの支給率",
+   "options": "JP Retirement Service Rate"
+  },
+  {
+   "fieldname": "reason_section",
+   "fieldtype": "Section Break",
+   "label": "退職の事由ごとの支給割合"
+  },
+  {
+   "fieldname": "reason_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>行がない事由は 100%。同じ事由の行は、勤続年数が満たす中で一番大きい行を使う。</p>"
+  },
+  {
+   "fieldname": "reason_rates",
+   "fieldtype": "Table",
+   "label": "事由ごとの支給割合",
+   "options": "JP Retirement Reason Rate"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "JP Payroll",
+ "name": "JP Retirement Allowance Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "JP Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "JP HR User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:JPRR-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title"
+}

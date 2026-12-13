@@ -17,11 +17,13 @@ from frappe.utils import cint, flt
 
 from japan_hr_compliance.jp_hr_core.contract import get_contract_at
 from japan_hr_compliance.jp_payroll import constants as C
-from japan_hr_compliance.jp_payroll.doctype.jp_payroll_settings.jp_payroll_settings import get_settings
+from japan_hr_compliance.jp_payroll.doctype.jp_payroll_settings.jp_payroll_settings import (
+	get_settings,
+)
 
 
 def yen(value):
-	return float(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+	return float(Decimal(str(value)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 def round_hours(hours, method):
