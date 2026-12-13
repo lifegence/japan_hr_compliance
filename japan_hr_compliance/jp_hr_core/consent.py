@@ -16,7 +16,8 @@ PAYSLIP = "給与明細の電子交付"
 WITHHOLDING_SLIP = "源泉徴収票の電子交付"
 BANK_TRANSFER = "口座振込"
 LABOR_NOTICE = "労働条件通知書の電子交付"
-CONSENT_TYPES = (PAYSLIP, WITHHOLDING_SLIP, BANK_TRANSFER, LABOR_NOTICE)
+CERTIFICATE = "証明書・通知書の電子交付"
+CONSENT_TYPES = (PAYSLIP, WITHHOLDING_SLIP, BANK_TRANSFER, LABOR_NOTICE, CERTIFICATE)
 AGREE, WITHDRAW = "同意", "撤回"
 
 # 同意文面と版。文面を変えたら版を上げる（記録には版が残る）
@@ -25,6 +26,7 @@ CONSENT_TEXTS = {
 	WITHHOLDING_SLIP: ("2026-11-v1", "給与所得の源泉徴収票を、書面に代えて電磁的方法（従業員ポータルでの閲覧・ダウンロード）で受け取ることを承諾します。承諾はいつでも撤回できます。"),
 	BANK_TRANSFER: ("2026-11-v1", "賃金を、下記の私が指定する預金口座への振込により支払うことに同意します。対象の賃金・金額と開始時期は下記のとおりです。同意はいつでも撤回できます。"),
 	LABOR_NOTICE: ("2026-11-v1", "労働条件通知書を、書面に代えて電子メール等の電磁的方法（書面に出力できる方法）で受け取ることを希望します。"),
+	CERTIFICATE: ("2026-12-v1", "在籍証明書・退職証明書・雇用契約期間満了通知書・異動通知書・辞令を、書面に代えて従業員ポータルまたは電子メール等の電磁的方法（書面に出力できる方法）で受け取ることを希望します。希望はいつでも撤回でき、撤回後は書面で交付されます。"),
 }
 
 
@@ -139,6 +141,14 @@ def get_paper_delivery_employees(company=None, date=None, consent_type=PAYSLIP):
 
 
 # --- 従業員ポータル（EMP-36） ---------------------------------------------------------------------
+def employee_for_session_including_left():
+	"""退職した本人も含めて、ログイン中のユーザーの従業員（退職証明書の請求用）。"""
+	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name", order_by="date_of_joining desc")
+	if not employee:
+		frappe.throw(_("ログイン中のユーザーに対応する従業員が見つかりません。"), frappe.PermissionError)
+	return employee
+
+
 def employee_for_session():
 	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": ("!=", "Left")}, "name")
 	if not employee:

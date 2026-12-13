@@ -65,7 +65,7 @@
    "fieldname": "consent_type",
    "fieldtype": "Select",
    "label": "同意・承諾の種類",
-   "options": "\n給与明細の電子交付\n源泉徴収票の電子交付\n口座振込\n労働条件通知書の電子交付",
+   "options": "\n給与明細の電子交付\n源泉徴収票の電子交付\n口座振込\n労働条件通知書の電子交付\n証明書・通知書の電子交付",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1

@@ -1,0 +1,55 @@
+{#- 証明書・通知書（在籍証明書・退職証明書・雇用契約期間満了通知書・異動通知書・辞令）。jp_hr_core/certificate.py -#}
+{%- macro d(v) -%}{{ frappe.utils.formatdate(v, "yyyy年MM月dd日") if v else "" }}{%- endmacro -%}
+<style>{{ jp_print_font_css() }}</style>
+<div class="jp-hc" style="font-family: 'LifegenceJP', 'Noto Sans CJK JP', 'IPAexGothic', sans-serif; font-size: 11pt; line-height: 1.8;">
+	<p style="text-align: right; margin: 0;">{{ d(doc.issue_date) }}</p>
+	{%- if doc.certificate_type != "辞令" %}
+	<p style="margin: 12px 0 0;">{{ doc.employee_name }} 殿</p>
+	{%- endif %}
+	<p style="text-align: right; margin: 0;">{{ doc.company }}<br>{{ doc.issuer or "" }}</p>
+	<h2 style="text-align: center; letter-spacing: 0.3em; margin: 24px 0;">{{ doc.certificate_type }}</h2>
+
+	{%- if doc.certificate_type == "在籍証明書" %}
+	<p>下記の者は、当社に在籍していることを証明します。</p>
+	<table style="width: 100%; border-collapse: collapse;" border="1" cellpadding="6">
+		<colgroup><col style="width: 28%"><col></colgroup>
+		<tr><th style="text-align: left; font-weight: normal;">氏名</th><td>{{ doc.employee_name }}</td></tr>
+		<tr><th style="text-align: left; font-weight: normal;">入社日</th><td>{{ d(doc.date_of_joining) }}</td></tr>
+		{%- if doc.department_text %}<tr><th style="text-align: left; font-weight: normal;">所属</th><td>{{ doc.department_text }}</td></tr>{% endif %}
+		{%- if doc.show_position and doc.position_text %}<tr><th style="text-align: left; font-weight: normal;">役職</th><td>{{ doc.position_text }}</td></tr>{% endif %}
+		{%- if doc.show_job and doc.job_text %}<tr><th style="text-align: left; font-weight: normal;">業務の種類</th><td>{{ doc.job_text }}</td></tr>{% endif %}
+		{%- if doc.purpose %}<tr><th style="text-align: left; font-weight: normal;">提出先・使用目的</th><td style="white-space: pre-wrap;">{{ doc.purpose }}</td></tr>{% endif %}
+	</table>
+	<p style="text-align: right; margin-top: 12px;">以上</p>
+
+	{%- elif doc.certificate_type == "退職証明書" %}
+	<p>以下の事項について、証明します。</p>
+	<table style="width: 100%; border-collapse: collapse;" border="1" cellpadding="6">
+		<colgroup><col style="width: 32%"><col></colgroup>
+		{%- for show, text, label in [("show_period", "period_text", "使用期間"), ("show_job", "job_text", "業務の種類"), ("show_position", "position_text", "その事業における地位"), ("show_wage", "wage_text", "賃金"), ("show_reason", "reason_text", "退職の事由（解雇の場合はその理由を含む）")] %}
+		{%- if doc.get(show) %}
+		<tr><th style="text-align: left; font-weight: normal; vertical-align: top;">{{ label }}</th><td style="white-space: pre-wrap;">{{ doc.get(text) or "" }}</td></tr>
+		{%- endif %}
+		{%- endfor %}
+	</table>
+	<p style="text-align: right; margin-top: 12px;">以上</p>
+
+	{%- elif doc.certificate_type == "雇用契約期間満了通知書" %}
+	<p>あなたとの間で締結している労働契約は、{{ d(doc.contract_end) }}をもって期間満了となります。当該契約は更新しないことを通知します。</p>
+	{%- if doc.non_renewal_reason %}
+	<p style="margin-bottom: 4px;">更新しない理由</p>
+	<p style="white-space: pre-wrap; border: 1px solid #000; padding: 8px;">{{ doc.non_renewal_reason }}</p>
+	{%- endif %}
+	<p style="text-align: right; margin-top: 12px;">以上</p>
+
+	{%- elif doc.certificate_type == "異動通知書" %}
+	<p>{{ d(doc.effective_date) }}付で、下記のとおり人事異動を通知します。</p>
+	<p style="white-space: pre-wrap; border: 1px solid #000; padding: 8px;">{{ doc.change_text or doc.order_text }}</p>
+	<p style="text-align: right; margin-top: 12px;">以上</p>
+
+	{%- elif doc.certificate_type == "辞令" %}
+	<p style="font-size: 13pt; margin: 0 0 12px;">{{ doc.employee_name }}</p>
+	<p style="white-space: pre-wrap; font-size: 13pt; margin: 0 0 0 2em;">{{ doc.order_text }}</p>
+	<p style="margin: 16px 0 0 2em;">{{ d(doc.effective_date) }}付</p>
+	{%- endif %}
+</div>
