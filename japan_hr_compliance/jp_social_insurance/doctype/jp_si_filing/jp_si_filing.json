@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "autoname": "format:JPSIF-{YYYY}-{#####}",
+ "creation": "2026-12-13 16:00:00.000000",
+ "modified": "2026-12-13 16:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "JP Social Insurance",
+ "name": "JP SI Filing",
+ "track_changes": 1,
+ "title_field": "filing_type",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "description": "社会保険の届出データ：資格取得届・資格喪失届・算定基礎届・月額変更届・賞与支払届を、日本年金機構の CSV 形式（SHFD0006.CSV）で作る。作った CSV は e-Gov または届書作成プログラムで電子添付して申請する。",
+ "field_order": [
+  "company",
+  "workplace",
+  "filing_type",
+  "column_1",
+  "from_date",
+  "to_date",
+  "year",
+  "include_my_number",
+  "rows_section",
+  "rows",
+  "result_section",
+  "ok_count",
+  "error_count",
+  "column_2",
+  "media_serial",
+  "created_on",
+  "created_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "会社",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "workplace",
+   "fieldtype": "Link",
+   "label": "事業場（適用事業所）",
+   "options": "JP Workplace",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "「健康保険・厚生年金」の適用の行に事業所整理記号・事業所番号・届出用の事業所情報があること"
+  },
+  {
+   "fieldname": "filing_type",
+   "fieldtype": "Select",
+   "label": "届出",
+   "options": "資格取得届\n資格喪失届\n算定基礎届\n月額変更届\n賞与支払届",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "開始日",
+   "depends_on": "eval:doc.filing_type!=\"算定基礎届\"",
+   "description": "資格取得日・資格喪失日・改定月・賞与の支払日がこの期間にある人が対象"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "終了日",
+   "depends_on": "eval:doc.filing_type!=\"算定基礎届\""
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "年",
+   "depends_on": "eval:doc.filing_type==\"算定基礎届\"",
+   "description": "定時決定の年（その年の 9 月から適用）"
+  },
+  {
+   "fieldname": "include_my_number",
+   "fieldtype": "Check",
+   "label": "個人番号を含める",
+   "description": "事務取扱担当者だけが含められる。含めない場合は基礎年金番号（資格取得届は住所も）を使う"
+  },
+  {
+   "fieldname": "rows_section",
+   "fieldtype": "Section Break",
+   "label": "対象者"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "対象者",
+   "options": "JP SI Filing Row",
+   "cannot_add_rows": 1,
+   "cannot_delete_rows": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "作成"
+  },
+  {
+   "fieldname": "ok_count",
+   "fieldtype": "Int",
+   "label": "作成できる件数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_count",
+   "fieldtype": "Int",
+   "label": "エラーの件数",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "media_serial",
+   "fieldtype": "Int",
+   "label": "媒体通番（最後に作成したファイル）",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "created_on",
+   "fieldtype": "Datetime",
+   "label": "作成日時",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "作成した人",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "JP HR User",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}
