@@ -5,8 +5,7 @@ Japanese employee master (worker roster, employment contracts, My Number, labor 
 notices, onboarding/offboarding procedure tasks), statutory annual paid leave, social
 and employment insurance premiums, working-time limits and monthly attendance closing, and
 monthly payroll (premium pay, payslips and bank transfer files), monthly withholding of income tax and resident tax, and the 2026 year-end tax adjustment with withholding statements. **Not legal
-advice; do not use in production until the calculations have been verified by qualified
-professionals (a licensed labor and social security attorney / tax accountant).**
+advice: check the calculated amounts and forms against your own rules before relying on them.**
 Licensed under GPL-3.0-or-later.
 
 ---
@@ -17,11 +16,11 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
 
 > **免責**
 >
-> - 本アプリは開発中（v0.1.0）です。社会保険労務士・税理士による計算・帳票の確認が完了するまで、
->   本番の人事労務・給与事務には使わないでください。
+> - 本アプリは提供中の機能を随時改善しています。変更の内容は [CHANGELOG.md](CHANGELOG.md) に記録します。
+> - 計算結果と帳票は、利用者が自社の規程・実際の支給額と照らして確認してから使ってください。
 > - 本アプリおよび付属の文書は法的助言ではありません。法令・通達の解釈や個別の事案の判断は、
 >   利用者の責任で専門家に確認してください。
-> - 法令の改正に追随していることは保証しません。料率・等級表・期限等はマスタの値を利用者が確認してください。
+> - 法令の改正は随時反映しますが、反映の時期は保証しません。料率・等級表・期限等はマスタの値を利用者が確認してください。
 
 ## 実装済みの機能
 
@@ -119,7 +118,7 @@ Frappe HR（hrms）v16 向けの日本の人事労務ローカライズアプリ
 - 給与明細の交付：給与計算（Payroll Entry）の「給与明細を交付」で、電子交付を承諾した人にメールで PDF を送り、それ以外の人を書面交付の対象として一覧にします
 - 給与・賞与の振込データ：「振込データを作る」で、口座振込に同意した人の差引支給額を登録口座（振込順位・定額）に分けた全銀フォーマットのデータを作ります。
   [`japan_banking`](https://github.com/lifegence/japan_banking) が必要です
-- 専門家による確認の段取りと確認項目：[docs/PAYROLL_REVIEW.md](docs/PAYROLL_REVIEW.md)
+- 計算を専門家や自社の給与で確かめるときの段取りと確認項目：[docs/PAYROLL_REVIEW.md](docs/PAYROLL_REVIEW.md)
 
 ### JP Social Insurance（社会保険・雇用保険）
 
