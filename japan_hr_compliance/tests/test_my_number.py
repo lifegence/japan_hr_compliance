@@ -219,6 +219,40 @@ class TestMyNumber(JPHRTestCase):
 		self.assertEqual(result, {doc.name: number})
 		self.assertTrue(frappe.db.exists("JP My Number Access Log", {"my_number": doc.name, "action": "出力"}))
 
+	def test_denied_callers_get_no_data_or_distinguishing_error(self):
+		"""担当者以外は、記録の有無にかかわらず同じ権限エラーになり、ログも残らない。復号のログには誰が・いつ・なぜが残る（EMP-63・64）。"""
+		emp = fx.make_employee()
+		doc = self.register(emp.name, fake_number("13579135791"))
+		missing = "JPMN-DOES-NOT-EXIST"
+		self.assertFalse(frappe.db.exists("JP My Number", missing))
+		for user in (HR, PAYROLL, SYSMAN, "Administrator", "Guest"):
+			messages = []
+			for name in (doc.name, missing):
+				with self.assertRaises(frappe.PermissionError, msg=f"{user} reveal {name}") as ctx:
+					self.reveal(user, name)
+				messages.append(str(ctx.exception))
+				frappe.set_user(user)
+				try:
+					with self.assertRaises(frappe.PermissionError, msg=f"{user} dispose {name}"):
+						mn.dispose(name)
+				finally:
+					frappe.set_user("Administrator")
+			self.assertEqual(messages[0], messages[1], user)
+		self.assertFalse(frappe.db.exists("JP My Number Access Log", {"my_number": doc.name, "action": ("in", ["復号", "廃棄"])}))
+		frappe.set_user(OFFICER)
+		try:
+			with self.assertRaises(frappe.ValidationError):
+				mn.reveal({"employee": emp.name}, "届出書の作成（社会保険）", "資格取得届の作成（テスト）")
+		finally:
+			frappe.set_user("Administrator")
+		self.reveal(OFFICER, doc.name, "本人確認・登録内容の確認", "登録内容の確認（テスト）")
+		log = frappe.get_all("JP My Number Access Log", filters={"my_number": doc.name, "action": "復号"},
+			fields=["user", "log_datetime", "reason_type", "reason"])
+		self.assertEqual(len(log), 1)
+		self.assertEqual((log[0].user, log[0].reason_type, log[0].reason),
+			(OFFICER, "本人確認・登録内容の確認", "登録内容の確認（テスト）"))
+		self.assertTrue(log[0].log_datetime)
+
 	def make_retired(self, relieving):
 		emp = fx.make_employee(joining="2010-04-01")
 		emp.update({"status": "Left", "relieving_date": relieving, "jp_separation_type": "自己都合"})
