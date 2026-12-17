@@ -90,6 +90,13 @@ def _require_officer(doc=None, action="復号"):
 		frappe.throw(_("マイナンバーの{0}は事務取扱担当者（JP My Number Officer）だけが行えます。").format(action), frappe.PermissionError)
 
 
+def _get_record(name):
+	"""JP My Number の記録を名前（文字列）で取得する。条件の dict 等は受け付けない。"""
+	if not isinstance(name, str) or not name:
+		frappe.throw(_("対象の記録を指定してください。"))
+	return frappe.get_doc(DOCTYPE, name)
+
+
 def _require_reason(reason_type, reason):
 	if reason_type not in REASON_TYPES:
 		frappe.throw(_("理由の区分を選んでください。"))
@@ -112,10 +119,13 @@ def write_log(doc, action, reason_type=None, reason=None):
 # --- 復号・出力（EMP-63・65） ----------------------------------------------------------------------
 @frappe.whitelist(methods=["POST"])
 def reveal(name, reason_type, reason):
-	"""番号を復号して返す。事務取扱担当者のみ、理由の入力が必須。復号のたびにログを残す。"""
-	doc = frappe.get_doc(DOCTYPE, name)
-	_require_officer(doc, "復号")
+	"""番号を復号して返す。事務取扱担当者のみ、理由の入力が必須。復号のたびにログを残す。
+
+	権限の確認は記録を読む前に行う（担当者以外には、記録の有無で異なる応答を返さない）。
+	"""
+	_require_officer(action="復号")
 	_require_reason(reason_type, reason)
+	doc = _get_record(name)
 	if doc.status == DISPOSED:
 		frappe.throw(_("廃棄済みの番号は復号できません。"))
 	value = get_decrypted_password(DOCTYPE, doc.name, FIELD, raise_exception=False)
@@ -239,8 +249,8 @@ def get_disposal_due_list(on_date=None, company=None):
 @frappe.whitelist(methods=["POST"])
 def dispose(name, reason=None):
 	"""番号を廃棄する（暗号文を削除し、廃棄日・実施者を記録）。廃棄可能日の前は廃棄できない。"""
-	doc = frappe.get_doc(DOCTYPE, name)
-	_require_officer(doc, "廃棄")
+	_require_officer(action="廃棄")
+	doc = _get_record(name)
 	if doc.status == DISPOSED:
 		frappe.throw(_("この番号は廃棄済みです。"))
 	if not doc.disposal_due or getdate(doc.disposal_due) > getdate(today()):
